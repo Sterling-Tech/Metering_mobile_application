@@ -1,5 +1,8 @@
-export const receipthtml = () => {
-    return `<!DOCTYPE html>
+export const  receipthtml = (valuec) => {
+    
+    return (
+        console.log(valuec)
+      `<!DOCTYPE html>
     <html lang="en">
     
     <head>
@@ -12,7 +15,8 @@ export const receipthtml = () => {
             }
     
             @page {
-                size: 2.8in 11in;
+                // size: 2.8in 11in;
+                size: 8.3in 11in;
                 margin-top: 0cm;
                 margin-left: 0cm;
                 margin-right: 0cm;
@@ -136,12 +140,14 @@ export const receipthtml = () => {
     
     <body>
     <center>
-        <div style="width: 50%; margin-top: 80px; height: 45%; background: #fff; color: #000; padding: 20px;">
+        <div style="margin-top: 80px; background: #fff; color: #000; padding: 30px;">
         <header>
             <div id="logo" class="media" data-src="logo.png" src="./logo.png"></div>
     
         </header>
+        
         <p>Bill For November : 01/09/2020</p>
+        
         <!-- <br> -->
         <table class="bill-details">
             <tbody>
@@ -233,7 +239,18 @@ export const receipthtml = () => {
         </footer>
         </div>
         </center>
+        
+ <script>
+ $(document).ready(function () {
+     window.print();
+ });
+
+ window.onunload = refreshParent;
+ function refreshParent() {
+     window.opener.location.reload(true);
+ }
+</script>
     </body>
     
-    </html>`
+    </html>`)
 }

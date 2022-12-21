@@ -485,7 +485,7 @@ text:{
 
 
 
-{route.params['param']['name']}
+
 
 
 

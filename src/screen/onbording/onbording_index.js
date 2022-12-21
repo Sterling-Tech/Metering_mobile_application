@@ -16,15 +16,15 @@ const Onbording = ({navigation}) => {
                         <Text className="text-[#2A2B4B] text-3xl font-semibold">APLE</Text>
                 </View>
                 <View className="px-6 mt-8 space-x-3">
-                    <Text className="text-[#3C6072] text-[42px]">Enjoy the trip</Text>
+                    <Text className="text-[#3C6072] text-[42px]">Enjoy the Aple</Text>
                     <Text className="text-[#007ec7] text-[38px] font-bold">Good Moments</Text>
-                    <Text className="text-[#3C6072] font-base">Good Moments</Text>
+                    <Text className="text-[#3C6072] font-base">Aple Moments</Text>
                 </View>
                     <View className="w-[400px] h-[420px] bg-[#007ec7] rounded-full absolute bottom-36 -right-36"></View>
                    <View className="w-[400px] h-[420px] bg-[#E99265] rounded-full absolute -bottom-28 -left-36"></View>
                     <View className="flex-1 relative items-center justify-center">
                         <Animatable.Image animation="fadeIn" easing="ease-in-out" source={HeroImage} className="w-full h-full object-cover mt-20"/>
-                    <TouchableOpacity onPress={()=>navigation.navigate("Customer")} className="absolute bottom-20 w-24 h-24 border-l-2 border-r-2 border-t-4 border-[#0063c7] rounded-full items-center justify-center">
+                    <TouchableOpacity onPress={()=>navigation.navigate("Login")} className="absolute bottom-20 w-24 h-24 border-l-2 border-r-2 border-t-4 border-[#0063c7] rounded-full items-center justify-center">
                         <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} className="w-20 h-20 items-center justify-center rounded-full bg-[#007ec7]">
                             <Text className="text-gray-50 text-[36px] font-semibold">Go</Text>
                         </Animatable.View>

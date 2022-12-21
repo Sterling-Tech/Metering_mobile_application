@@ -1,5 +1,5 @@
-import React, {useContext, useCallback, useRef, useState} from "react";
-import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ScrollView,TextInput, ImageBackground, Alert } from "react-native";
+import React, {useContext, useCallback,useEffect, useRef, useState} from "react";
+import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ScrollView,TextInput, ImageBackground, Alert, Platform } from "react-native";
 import {Card} from "react-native-shadow-cards";
 import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -14,19 +14,20 @@ import ActionSheet from "react-native-actions-sheet";
 import axios from 'axios';
 import {ApiManager} from '../../component/Auth/url';
 import { actionSheetEventManager } from "react-native-actions-sheet/dist/src/eventmanager";
+import RNHTMLtoPDF from 'react-native-html-to-pdf';
+import RNPrint from 'react-native-print';
+import { receipthtml } from '../webview/receipt'
+
+
 
 const Capture = ({navigation, route}) => {
-  const larInfo = route.params['acc']
-  
+  const account = route.params['acc']
   // const account = []
   // return route.params['acc']?map(p => 
   //   {account.push({label: `${p.value}`, value: `${n.value}`})}
   // );
 
-  const account = []
-  larInfo?.map((n) => 
-    {account.push({ label: `${n.value}`, value: `${n.value}`})}
-  );
+
 
   // console.log(account)
   // const {userInfo} = useContext(AuthContext);
@@ -35,8 +36,10 @@ const Capture = ({navigation, route}) => {
   const [valuec, setValuec] = useState({});
   const [isFocus, setIsFocus] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [larInfo,setLarInfo] = useState([])
 
-
+  const [selected, setSelected] = useState('')
+  const [isvisible, setIsvisible] = useState(false)
   const [isOpen, setIsOpen] = useState(true);
 
   const [image, setImage] = useState();
@@ -44,7 +47,12 @@ const Capture = ({navigation, route}) => {
 // const {isLoading, account} = useContext(AuthContext);
 
   const [flexDirection, setflexDirection] = useState("column");
-  const data = account;
+  const data = [
+    { label: 'reconnection cost', value: '1' },
+    { label: 'reconnection fee', value: '2' },
+    { label: 'revenue loss', value: '3' },
+    { label: 'administrative', value: '4' },
+  ];
   const datab = [
     { label: 'reconnection cost', value: '1' },
     { label: 'reconnection fee', value: '2' },
@@ -115,23 +123,76 @@ let optionArray = ['option 1','option 2',' option 3','option 4', 'Cancel'];
 // const handleSnapPrees = () => {
 //   actionSheet.current?.show();
 // }
+const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI"
+const config = {
+  headers: {Authorization: `Bearer ${token}`}
+};
 
-const Sendinglar = (valueb, valuea,image,token, navigation) => {
+const bodyParameter = {
+  par:valueb,
+  acc_no:account,
+  image:image,
+};
+const Lar = () => {
   setIsLoading(true);
   axios
-    .post(`${ApiManager}/post-customers-info`, {
-      "par":valueb,
-      "acc_no":valuea,
-      "image":image,
-      "token":'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+    .get(`${ApiManager}/get-customers-lar/?acc_no=${account}`, {
+      headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+      },     
     })
     .then(res => {
+      let larInfo = res.data;
+      // console.log('this io ',larInfo);
+      const array = []
+      larInfo.data?.map((n) => 
+        {array.push({ label: `${n.lar}`, value: `${n.lar}`})}
+      );
+      // console.log('this io ',array);
+      setLarInfo(array)
+      // AsyncStorage.setItem('userInfo', JSON.stringify(userInfo));
+      setIsLoading(false);
+      // navigation.navigate("Customerselect")
+    })
+    .catch(e => {
+      console.log(`login error ${e}`);
+      setIsLoading(false);
+    });
+};
+const select_printer = async ()  => {
+  const selectedPrinter = await RNPrint.selectPrinter({ x: 100, y: 100 })
+  setSelected({ selectedPrinter })
+};
+const print_pdf = async (valuec) => {
+  const results = await RNHTMLtoPDF.convert({
+    html: receipthtml(valuec),
+    fileName: 'test',
+    base64: true,
+  })
+  await RNPrint.print({ filePath: results.filePath })
+};
+
+const trigger = (valuec) => {
+  if(Platform.OS === 'ios'){
+
+  }else{
+    print_pdf(valuec)
+  }
+};
+
+const Sendinglar = () => {
+  setIsLoading(true);
+  axios
+    .post(`${ApiManager}/post-customers-info`,bodyParameter,config)
+    .then(res => {
       let valuec = res.data;
-      console.log(valuec);
       setValuec(valuec);
       AsyncStorage.setItem('valuec', JSON.stringify(valuec));
       setIsLoading(false);
-      navigation.navigate("Webview")
+      setIsvisible(true)
+
+      // navigation.navigate("Webview")
     })
     .catch(e => {
       console.log(`error ${e}`);
@@ -160,6 +221,10 @@ const handleSnapPrees = () => {
     ]
   );
 }
+
+useEffect(() => {
+  Lar();
+}, []);
 return (
     <View style={{ padding: 9, flex: 1, backgroundColor:"#fff", borderLeftWidth:2,borderColor:"#007ec7" }}>
       <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
@@ -231,7 +296,7 @@ return (
                   {color:"#000",marginTop:3,fontWeight:"bold"}
                 ]}
               >
-              PAR NUMBER
+              PAR
               </Text>
             </Card>
             <Card
@@ -245,9 +310,9 @@ return (
                   {color:"#007ec7",fontSize:20}
                 ]}
               >
-            {route.params['lar']?.map((n) =>
-              n.value
-            )}          
+              {larInfo?.map((n) =>
+                n.value
+              )}        
           </Text>
               <Text
                 style={[
@@ -255,7 +320,7 @@ return (
                   {color:"#000",marginTop:3,fontWeight:"bold"}
                 ]}
               >
-              LAR NUMBER
+              LAR
               </Text>
             </Card>
         </View>
@@ -265,8 +330,10 @@ return (
       <View style={{backgroundColor:"#fff",marginLeft:3, borderRadius:15, borderLeftWidth:7,borderColor:"#007ec7",marginTop:10}}>
         <View style={{height:"42%"}}>
         <Card style={{paddingTop: 50, paddingLeft:-19,height:"255%"}}>
-        <View style={styles.container}>
-      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36,fontWeight:"bold" }]}>
+
+
+      {/* <View style={styles.container}>
+        <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36,fontWeight:"bold" }]}>
           Account Number
         </Text>
       <Dropdown
@@ -276,9 +343,10 @@ return (
         inputSearchStyle={styles.inputSearchStyle}
         iconStyle={styles.iconStyle}
         data={data}
+        selectTextOnFocus={false}
         baseColor="rgba(255, 255, 255, 1)" //for initial text color
         search
-        value={valuea}
+        value={account}
         maxHeight={300}
         textColor="#000"
         itemTextStyle={styles.TextStyle}
@@ -302,9 +370,41 @@ return (
           />
         )}
       />
+    </View> */}
+         <View style={[styles.container,{marginTop:-20}]}>
+      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36,fontWeight:"bold" }]}>
+      Account Number
+        </Text>
+        <TextInput
+        style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        value={account}
+        onChangeText={text => setValuea(text)}
+        selectTextOnFocus={false}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChange={item => {
+          setValuea(item.value);
+          setIsFocus(false);
+        }}
+      />
+      <AntDesign
+            style={[styles.icon,{backgroundColor:"#007ec7",marginTop:-43,
+            marginLeft:14,textAlign:"center", borderRadius:8,padding:6,width:30}]}
+            color={isFocus ? '#fff' : '#fff'}
+            background={"#007ec7"}
+            name="user"
+            size={15}
+          />
     </View>
 
-    <View style={styles.container}>
+    <View style={[styles.container,{marginTop:30}]}>
       <Text style={[styles.label,{ color: '#aeaeae',marginLeft:35,marginTop:-4 ,fontWeight:"bold"}]}>
           Please Enter PAR
         </Text>
@@ -345,11 +445,17 @@ return (
                 <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
               </TouchableOpacity> */}
             
-              <TouchableOpacity onPress={() => {Sendinglar(valueb, valuea, image, navigation);}} >
-              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
-                  <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Confirm Details </Text>
+              <TouchableOpacity onPress={() => {Sendinglar()}} >
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Submit Details </Text>
               </Animatable.View>
               </TouchableOpacity>
+
+              { isvisible && (<TouchableOpacity onPress={() => {trigger(valuec);}} >
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Print To PDF </Text>
+              </Animatable.View>
+              </TouchableOpacity>)}
         </Card>
         
           </View>  
@@ -372,11 +478,6 @@ return (
 export default Capture
 
 const styles = StyleSheet.create({
-container: {
-  backgroundColor: 'white',
-  padding: 17,
-  
-},
 dropdown: {
   color:"#000",
   
@@ -508,4 +609,360 @@ text:{
     textAlign:"center",
     marginTop:10
 },
+ container: {
+    backgroundColor: 'white',
+    padding: 16,
+    
+  },
+
+  modalContainer:{
+    flex:1,
+    
+    justifyContent:'center',
+    alignItems:'center',
+    backgroundColor:'rgba(0,0,0, .6)',
+  },
+  modalView:{
+    flex:1,
+    backgroundColor:"white",
+    borderRadius:10,
+    margin:20,
+    padding:10,
+    paddingBottom:40,
+    alignItems:'center',
+  },
+
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
+
+
+
+  dropdown: {
+    height: 60,
+    borderColor: 'gray',
+    backgroundColor:'#f6f6f6',
+    borderWidth: 0.5,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    fontSize: 17,
+    paddingLeft:60,
+    color:"#1b1b1b",
+    // left:10,
+    
+  },
+  icon: {
+    
+  },
+  label: {
+    position: 'absolute',
+    backgroundColor: '#f6f6f6',
+    left: 22,
+    top: 8,
+    zIndex: 999,
+    paddingHorizontal: 8,
+    fontSize: 14,
+  },
+  placeholderStyle: {
+    fontSize: 16,
+  },
+  social_btn:{
+    height:47,
+    borderWidth:1,
+    borderRadius:10,
+    borderColor:'#fff',
+    backgroundColor:"#fff",
+    flexDirection:'row',
+    alignItems:'center',
+    justifyContent:'center',
+    marginLeft: 30,
+    marginBottom:20
+},
+  iconStyle: {
+    width: 20,
+    height: 20,
+    color:"#fff",
+  },
+  inputSearchStyle: {
+    height: 40,
+    fontSize: 16,
+  },
+  title:{
+    marginBottom:10,
+    color:'#047d9a',
+    fontWeight:'bold',
+    textAlign:'center',
+    fontSize:27,
+  },
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
+
+
+
+   container: {
+    backgroundColor: 'white',
+    padding: 16,
+    
+  },
+
+  modalContainer:{
+    flex:1,
+    
+    justifyContent:'center',
+    alignItems:'center',
+    backgroundColor:'rgba(0,0,0, .6)',
+  },
+  modalView:{
+    flex:1,
+    backgroundColor:"white",
+    borderRadius:10,
+    margin:20,
+    padding:10,
+    paddingBottom:40,
+    alignItems:'center',
+  },
+
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
+
+
+
+  dropdown: {
+    height: 60,
+    borderColor: 'gray',
+    backgroundColor:'#f6f6f6',
+    borderWidth: 0.5,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    fontSize: 17,
+    paddingLeft:60,
+    color:"#1b1b1b",
+    // left:10,
+    
+  },
+  icon: {
+    
+  },
+  label: {
+    position: 'absolute',
+    backgroundColor: '#f6f6f6',
+    left: 22,
+    top: 8,
+    zIndex: 999,
+    paddingHorizontal: 8,
+    fontSize: 14,
+  },
+  placeholderStyle: {
+    fontSize: 16,
+  },
+  social_btn:{
+    height:47,
+    borderWidth:1,
+    borderRadius:10,
+    borderColor:'#fff',
+    backgroundColor:"#fff",
+    flexDirection:'row',
+    alignItems:'center',
+    justifyContent:'center',
+    marginLeft: 30,
+    marginBottom:20
+},
+  iconStyle: {
+    width: 20,
+    height: 20,
+    color:"#fff",
+  },
+  inputSearchStyle: {
+    height: 40,
+    fontSize: 16,
+  },
+  title:{
+    marginBottom:10,
+    color:'#047d9a',
+    fontWeight:'bold',
+    textAlign:'center',
+    fontSize:27,
+  },
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  container: {
+    backgroundColor: 'white',
+    padding: 16,
+  },
+
+  modalContainer:{
+    flex:1,
+    
+    justifyContent:'center',
+    alignItems:'center',
+    backgroundColor:'rgba(0,0,0, .6)',
+  },
+  modalView:{
+    flex:1,
+    backgroundColor:"white",
+    borderRadius:10,
+    margin:20,
+    padding:10,
+    paddingBottom:40,
+    alignItems:'center',
+  },
+
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
+
+
+
+  dropdown: {
+    height: 60,
+    borderColor: 'gray',
+    backgroundColor:'#f6f6f6',
+    borderWidth: 0.5,
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    fontSize: 17,
+    paddingLeft:60,
+    color:"#1b1b1b",
+    // left:10,
+    
+  },
+  icon: {
+    
+  },
+  label: {
+    position: 'absolute',
+    backgroundColor: '#f6f6f6',
+    left: 22,
+    top: 8,
+    zIndex: 999,
+    paddingHorizontal: 8,
+    fontSize: 14,
+  },
+  placeholderStyle: {
+    fontSize: 16,
+  },
+  social_btn:{
+    height:47,
+    borderWidth:1,
+    borderRadius:10,
+    borderColor:'#fff',
+    backgroundColor:"#fff",
+    flexDirection:'row',
+    alignItems:'center',
+    justifyContent:'center',
+    marginLeft: 30,
+    marginBottom:20
+},
+  iconStyle: {
+    width: 20,
+    height: 20,
+    color:"#fff",
+  },
+  inputSearchStyle: {
+    height: 40,
+    fontSize: 16,
+  },
+  title:{
+    marginBottom:10,
+    color:'#047d9a',
+    fontWeight:'bold',
+    textAlign:'center',
+    fontSize:27,
+  },
+  checkboxContainer:{
+    flexDirection:'row',
+    marginVertical:30,
+    alignItems:'center',
+  },
+  checkbox:{
+    width:30,
+    height:30,
+    marginRight:20,
+  },
+    continueButton:{
+      marginTop:20,
+      padding:20,
+      borderRadius:18,
+  },
 });

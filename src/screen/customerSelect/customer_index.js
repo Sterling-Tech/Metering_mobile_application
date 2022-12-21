@@ -22,7 +22,7 @@ const Customerselect = ({navigation,route}) => {
   const [feedInfo,setFeedInfo] = useState([])
   const [transInfo,setTransInfo] = useState([])
   const [custormerInfo,setCustormerInfo] = useState([])
-  const [larInfo,setLarInfo] = useState([])
+
   const [isLoading, setIsLoading] = useState(false);
   const [flexDirection, setflexDirection] = useState("column");
   const [token, setToken] = useState();
@@ -32,7 +32,7 @@ const Customerselect = ({navigation,route}) => {
   const datab = feedInfo;
   const datac = transInfo;
   const datad = custormerInfo;
-  const datae = larInfo;
+  // const datae = larInfo;
 
   // console.log(datac)
   // const datad = custormerInfo;
@@ -165,39 +165,12 @@ const getData = async () => {
         setIsLoading(false);
       });
   };
-  const Lar = () => {
-    setIsLoading(true);
-    axios
-      .get(`${ApiManager}/get-customers-lar/?acc_no=${valued}`, {
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
-        },     
-      })
-      .then(res => {
-        let larInfo = res.data;
-        // console.log('this io ',larInfo);
-        const array = []
-        larInfo.data?.map((n) => 
-          {array.push({ label: `${n.e_year}`, value: `${n.lar}`})}
-        );
-        // console.log('this io ',array);
-        setLarInfo(array)
-        // AsyncStorage.setItem('userInfo', JSON.stringify(userInfo));
-        setIsLoading(false);
-        // navigation.navigate("Customerselect")
-      })
-      .catch(e => {
-        console.log(`login error ${e}`);
-        setIsLoading(false);
-      });
-  };
+
   useEffect(() => {
       BU();
       Feeder();
       Transformer();
       Custormer();
-      Lar();
       getData();
   }, [value,valueb,valuec,valued]);
 
@@ -206,9 +179,9 @@ const getData = async () => {
         <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
         <Spinner visible={isLoading} />
         <View>
-        <View style={{justifyContent:"center",alignItems:"center",marginBottom:25}}>
-        {/* <Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} /> */}
-        <Text style={{width:90,height:85,borderRadius:60,marginTop:0}}></Text>
+        <View style={{justifyContent:"center",alignItems:"center",marginBottom:20}}>
+        <Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />
+        {/* <Text style={{width:90,height:85,borderRadius:60,marginTop:0}}></Text> */}
         
         </View>
         <View style={{borderRadius:10,backgroundColor:"#fff",margin:15}} >
@@ -222,7 +195,7 @@ const getData = async () => {
             
             </View>
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"110%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:10,marginBottom:15,fontWeight:"bold",lineHeight:100}]}>p</Text>
+          <Text style={[styles.labels,{color:"#000",marginTop:10,marginBottom:15,fontWeight:"bold",lineHeight:100}]}>{route.params['param']['name']}</Text>
             
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
@@ -368,12 +341,8 @@ const getData = async () => {
         searchPlaceholder="Search..."
         onFocus={() => setIsFocus(true)}
         onBlur={() => setIsFocus(false)}
-        onValueChange={() => {
-          Lar();
-        }}
         onChange={item => {
           setValued(item.value);
-          Lar();
           setIsFocus(false);
         }}
         renderLeftIcon={() => (
@@ -388,9 +357,9 @@ const getData = async () => {
       />
     </View>
 
-    <View style={styles.container}>
+    {/* <View style={styles.container}>
       <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
-          Select Account
+          Select Lar
         </Text>
       <Dropdown
         style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
@@ -423,7 +392,7 @@ const getData = async () => {
           />
         )}
       />
-      </View>
+      </View> */}
           
           
 
@@ -431,7 +400,7 @@ const getData = async () => {
                   <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
                 </TouchableOpacity> */}
               {/* onPress={() => {account(`${userInfo.token}`, acc_no, navigation);}} */}
-                <TouchableOpacity  onPress={()=>navigation.navigate("Capture", {lar: larInfo, acc: custormerInfo})} >
+                <TouchableOpacity  onPress={()=>navigation.navigate("Capture", {acc: valued})} >
                     <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:18,borderColor:'#007ec7'}]} >
                       <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Confirm Details </Text>
                     </Animatable.View>

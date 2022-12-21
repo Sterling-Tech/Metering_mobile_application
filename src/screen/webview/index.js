@@ -10,20 +10,20 @@ import * as Animatable from 'react-native-animatable';
 import { receipthtml } from './receipt';
 
 
-
-const Webview = ({navigation}) => {
+ const Webview  = async ({navigation}) => {
     const [visible, setVisible] = useState(false)
     const height = Dimensions.get("screen").height;
     const width = Dimensions.get("screen").width;
 
     return(
      <>
-        <WebView 
+        {/* <WebView 
             originWhitelist={['*']}
             onLoadStart={()=> setVisible(true)}
             onLoadEnd={()=> setVisible(false)}
+            
             source={{ html: receipthtml() }}
-        />
+        /> */}
         
          {visible && (
                 <ActivityIndicator
