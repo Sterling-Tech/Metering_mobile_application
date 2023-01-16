@@ -35,28 +35,48 @@ const Login = () => {
     // const t = Buffer.from(tokens, 'base64').toString('utf8')
     // console.log(t)
     const login = () => {
-        setIsLoading(true);
-        axios
-          .get(`${ApiUrl}/customer/login/res.users`, {
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer '+Buffer.from(username+':'+password, 'utf-8').toString('base64')
-            },
-          })
-          .then(res => {
-            let userInfo = res.data;
-            setUserInfo(userInfo);
-            var tokens = Buffer.from(username+':'+password, 'utf-8').toString('base64')
-            AsyncStorage.setItem('userInfo', JSON.stringify(tokens));
-            console.log(userInfo)
-            setIsLoading(false);
-            navigations.navigate("Customer",{"param":userInfo})
-          })
-          .catch(e => {
-            console.log(`login error ${e}`);
-            setIsLoading(false);
-            alert(`Somthing when't Wrong Please Check Your Credentials. ${e}`)
-          });
+        if (username && password !== null && username && password !== undefined){
+            setIsLoading(true);
+            axios
+            .get(`${ApiUrl}/customer/login/res.users`, {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer '+Buffer.from(username+':'+password, 'utf-8').toString('base64')
+                },
+            })
+            .then(res => {
+                let userInfo = res.data;
+                if(userInfo.user_id !== 'False'){
+                    console.log(userInfo)
+                    setUserInfo(userInfo);
+                    var tokens = Buffer.from(username+':'+password, 'utf-8').toString('base64')
+                    AsyncStorage.setItem('userInfo', JSON.stringify(tokens));
+                    navigations.navigate("Customer",{"param":userInfo})
+                    setIsLoading(false);
+                } else{
+                    alert("Incorrect Credentials Please Login with Your correct details")
+                    setIsLoading(false);
+                }
+            })
+            .catch(e => {
+                if (e.response) {
+                alert(e.response.data.message)
+                console.log(e.response.data);
+                // console.log(e.response.status);
+                // console.log(e.response.headers);
+                }
+                setIsLoading(false);
+            });
+            
+        } else{
+            alert("Somthing when't Wrong Please Check Your Credentials.")
+            }
+        
+        //   .catch(e => {
+        //     console.log(`login error ${e}`);
+        //     setIsLoading(false);
+        //     alert(`Somthing when't Wrong Please Check Your Credentials. ${e}`)
+        //   });
       };
 
 

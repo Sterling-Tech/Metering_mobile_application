@@ -1,7 +1,10 @@
+// import {getData} from '../../storage/local.storage'
+
 export const  receipthtml = (valuec) => {
-    
+    // console.log(valuec)
+    // getData("itemKey").then(resultData => console.log("result is = ",resultData));
     return (
-        console.log(valuec)
+        
       `<!DOCTYPE html>
     <html lang="en">
     
@@ -155,7 +158,7 @@ export const  receipthtml = (valuec) => {
                     <td>DATE : <span>1</span></td>
                 </tr>
                 <tr>
-                    <td>BILL STREET # : <span>1B WIRLESS AVE</span></td>
+                    <td>BILL STREET # : <span>${valuec.street}</span></td>
                 </tr>
                 <img src="https://aplebills.smartpowerbilling.com/static/img/geom2.png" width="60">
                 <h3>APLE RECEIPT</h3>
@@ -180,7 +183,7 @@ export const  receipthtml = (valuec) => {
                     <td class="receipt">Account Name</td>
                     <td class="">-</td>
                     <td  class="w">-</td>
-                    <td class="price">Steven Leo</td>
+                    <td class="price">${valuec.displayName}</td>
                 </tr>
                 <tr>
                     <td class="receipt">Account No.</td>
@@ -192,35 +195,35 @@ export const  receipthtml = (valuec) => {
                     <td class="receipt">Contact No</td>
                     <td class="">-</td>
                     <td class="w">-</td>
-                    <td class="price">09084444333</td>
+                    <td class="price">#</td>
                 </tr>
                 <tr>
                     <td class="receipt">Billed Unit</td>
                     <td class="">-</td>
                     <td class="w">-</td>
-                    <td class="price">00.00</td>
+                    <td class="price">${valuec.e_consumed}</td>
                 </tr>
                 <tr>
                     <td class="receipt total" style="">Billed Amount</td>
                     <td class="">-</td>
                     <td class="w">-</td>
-                    <td class="price total">₦ 100.00</td>
+                    <td class="price total">₦ ${valuec.billAmount}</td>
                 </tr>
                 <tr>
                     <td colspan="3" class="sum-up line">Month Due</td>
-                    <td class="line price">₦ 12112.00</td>
+                    <td class="line price">₦ ${valuec.monthDue}</td>
                 </tr>
                 <tr>
                     <td colspan="3" class="sum-up">Previous Balance</td>
-                    <td class="price">₦ 10.00</td>
+                    <td class="price">₦ ${valuec.previous_read}</td>
                 </tr>
                 <tr>
                     <td colspan="3" class="sum-up">Last Payment</td>
-                    <td class="price">₦ 10.00</td>
+                    <td class="price">₦ ${valuec.lastPayment}</td>
                 </tr>
                 <tr>
                     <th colspan="3" class="total text">Total Outstanding</th>
-                    <th class="total price">₦ 12132.00</th>
+                    <th class="total price">₦ ${valuec.totalOutstanding}</th>
                 </tr>
             </tbody>
         </table>

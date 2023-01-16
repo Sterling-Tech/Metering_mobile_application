@@ -1,5 +1,5 @@
 import React, {useContext, useCallback,useEffect, useRef, useState} from "react";
-import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ScrollView,TextInput, ImageBackground, Alert, Platform } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ScrollView,TextInput, ImageBackground,Modal, Alert, Platform } from "react-native";
 import {Card} from "react-native-shadow-cards";
 import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -16,8 +16,11 @@ import {ApiManager} from '../../component/Auth/url';
 import { actionSheetEventManager } from "react-native-actions-sheet/dist/src/eventmanager";
 import RNHTMLtoPDF from 'react-native-html-to-pdf';
 import RNPrint from 'react-native-print';
-import { receipthtml } from '../webview/receipt'
-
+import { receipthtml } from '../webview/receipt';
+import {AES} from 'react-native-crypto-js';
+import CryptoJS from 'react-native-crypto-js';
+import {storeObject} from '../../storage/local.storage'
+import {getData} from '../../storage/local.storage'
 
 
 const Capture = ({navigation, route}) => {
@@ -38,8 +41,10 @@ const Capture = ({navigation, route}) => {
   const [isLoading, setIsLoading] = useState(false);
   const [larInfo,setLarInfo] = useState([])
 
+  const [complianceModal, setComplianceModal] = useState(false);
   const [selected, setSelected] = useState('')
   const [isvisible, setIsvisible] = useState(false)
+  const [isshown, setIsshown] = useState(true)
   const [isOpen, setIsOpen] = useState(true);
 
   const [image, setImage] = useState();
@@ -73,6 +78,7 @@ const Capture = ({navigation, route}) => {
 //   }
 //   return null;
 // };
+
 const takephotofromcamera = () =>{
   ImagePicker.openCamera({
     width: 300,
@@ -139,7 +145,7 @@ const Lar = () => {
     .get(`${ApiManager}/get-customers-lar/?acc_no=${account}`, {
       headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+          'Authorization': 'Bearer '+token
       },     
     })
     .then(res => {
@@ -164,7 +170,8 @@ const select_printer = async ()  => {
   const selectedPrinter = await RNPrint.selectPrinter({ x: 100, y: 100 })
   setSelected({ selectedPrinter })
 };
-const print_pdf = async (valuec) => {
+const print_pdf = async () => {
+  console.log("this the values here",valuec)
   const results = await RNHTMLtoPDF.convert({
     html: receipthtml(valuec),
     fileName: 'test',
@@ -177,7 +184,7 @@ const trigger = (valuec) => {
   if(Platform.OS === 'ios'){
 
   }else{
-    print_pdf(valuec)
+    print_pdf()
   }
 };
 
@@ -185,17 +192,34 @@ const Sendinglar = () => {
   setIsLoading(true);
   axios
     .post(`${ApiManager}/post-customers-info`,bodyParameter,config)
-    .then(res => {
-      let valuec = res.data;
-      setValuec(valuec);
-      AsyncStorage.setItem('valuec', JSON.stringify(valuec));
-      setIsLoading(false);
-      setIsvisible(true)
+    .then(async res => {
+      if (res.status == 200){
+        const response = res.data
+        if (response.status == true){
+          let valuec = response.data;
+          // console.log("this the returned response",valuec)
+          setValuec(valuec);
+          // AsyncStorage.setItem('valuec', JSON.stringify(valuec));
+          setIsvisible(true)
+        } else{
+            let value = await storeObject("itemKey", {bodyParameter: bodyParameter});
+            alert("please check your network something wen't wrong")
+            setIsshown(true)
+          // console.log("this the result return",value)
+        }
+      } else{
 
-      // navigation.navigate("Webview")
+      }
+      setIsLoading(false);
     })
     .catch(e => {
-      console.log(`error ${e}`);
+      if (e.response) {
+        alert(e.response.data.message)
+        console.log(e.response.data);
+        // console.log(e.response.status);
+        // console.log(e.response.headers);
+        
+      }
       setIsLoading(false);
     });
 };
@@ -225,10 +249,158 @@ const handleSnapPrees = () => {
 useEffect(() => {
   Lar();
 }, []);
+const imageback = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
 return (
-    <View style={{ padding: 9, flex: 1, backgroundColor:"#fff", borderLeftWidth:2,borderColor:"#007ec7" }}>
+  <ImageBackground source={imageback} resizeMode="cover" style={{height:"50%", padding: 9,flex:1,justifyContent:"center"}}>
+    
       <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
       <Spinner visible={isLoading} />
+      <Text style={[styles.labels,{color:"#fff",marginTop:1,marginBottom:-20,fontWeight:"bold"}]}>APLE POWER</Text>
+      <Modal
+        style={{paddingTop:50}}
+        animationType='slide'
+        transparent={true}
+        visible={complianceModal}>
+
+
+<View style={{height:"73%",marginLeft:1, justifyContent:"center",paddingTop:272}}>
+        <Card style={{paddingTop: 110, paddingLeft:-19,height:"239%"}}>
+        <Text style={[styles.labels,{color:"green",fontWeight:"bold", fontSize:16,marginTop:-29,marginBottom:60}]}>Please Click the submit Details if you hard issues submiting</Text>
+
+      {/* <View style={styles.container}>
+        <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36,fontWeight:"bold" }]}>
+          Account Number
+        </Text>
+      <Dropdown
+        style={[styles.dropdown, isFocus && {color: '#000', borderColor: '#007ec7'}]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        data={data}
+        selectTextOnFocus={false}
+        baseColor="rgba(255, 255, 255, 1)" //for initial text color
+        search
+        value={account}
+        maxHeight={300}
+        textColor="#000"
+        itemTextStyle={styles.TextStyle}
+        labelField="label"
+        valueField="value"
+        placeholder={!isFocus ? 'Select Account' : '...'}
+        searchPlaceholder="Search..."
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChange={item => {
+          setValuea(item.value);
+          setIsFocus(false);
+        }}
+        renderLeftIcon={() => (
+          <AntDesign
+            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            color={isFocus ? 'black' : '#fff'}
+            background={"#007ec7"}
+            name="book"
+            size={15}
+          />
+        )}
+      />
+    </View> */}
+    <View style={[styles.container,{marginTop:-20}]}>
+      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36,fontWeight:"bold" }]}>
+      Account Number
+        </Text>
+        <TextInput
+        style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        value={account}
+        onChangeText={text => setValuea(text)}
+        selectTextOnFocus={false}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChange={item => {
+          setValuea(item.value);
+          setIsFocus(false);
+        }}
+      />
+      <AntDesign
+            style={[styles.icon,{backgroundColor:"#007ec7",marginTop:-43,
+            marginLeft:14,textAlign:"center", borderRadius:8,padding:6,width:30}]}
+            color={isFocus ? '#fff' : '#fff'}
+            background={"#007ec7"}
+            name="user"
+            size={15}
+          />
+    </View>
+
+    <View style={[styles.container,{marginTop:30}]}>
+      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:35,marginTop:-4 ,fontWeight:"bold"}]}>
+          Please Enter PAR
+        </Text>
+        
+      <TextInput
+        style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        value={valueb}
+        selectTextOnFocus={false}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        searchPlaceholder="Search..."
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChangeText={text => setValueb(text)} 
+        onChange={item => {
+          setValueb(item.value);
+          setIsFocus(false);
+        }}
+        renderLeftIcon={() => (
+          <AntDesign
+            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            color={isFocus ? 'black' : '#fff'}
+            background={"#007ec7"}
+            name="book"
+            size={15}
+          />
+        )}
+      />
+      </View>
+        
+
+              {/* <TouchableOpacity onPress={()=>navigation.navigate("Meter")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]} >     
+                <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
+              </TouchableOpacity> */}
+            
+              <TouchableOpacity onPress={() => {Sendinglar()}} >
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Submit Details </Text>
+              </Animatable.View>
+              </TouchableOpacity>
+
+              
+              <TouchableOpacity onPress={() => setComplianceModal(false)}>
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Cancel Page </Text>
+              </Animatable.View>
+              </TouchableOpacity>
+        </Card>
+        
+          </View> 
+
+
+        </Modal>
+
+
+
       <Text style={{color:"#000",left:"34%",marginTop:9}}></Text>
       <View style={[styles.row,{marginTop:2}]}>
   
@@ -238,7 +410,7 @@ return (
               {height:250, padding: 90,borderWidth:1,
                   borderStyle: 'dotted',
                   // borderColor:'#000',
-                  borderTopColor:'white',borderRadius: 1, backgroundColor:"#fff",justifyContent:"center",alignItems:"center"}
+                  borderTopColor:'white',borderRadius: 7, left:7, backgroundColor:"#007ec7",justifyContent:"center",alignItems:"center"}
             ]}>
           <View
               style={
@@ -248,7 +420,7 @@ return (
             >
           <TouchableOpacity onPress={handleSnapPrees}>
             <View>
-              <Animatable.Image animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}
+              <Animatable.Image animation={"pulse"} easing="ease-in-out" iterationCount={"infinite"}
                   source={{ uri: images }}
                   style={{
                     height: 240,
@@ -256,7 +428,7 @@ return (
                     position: 'relative', 
                     top: 23,
                     left: 0,
-                    
+                    borderRadius:9
                   }}
                 >
  
@@ -267,7 +439,7 @@ return (
             <Text
               style={[
                 styles.buttonLabel,
-                {color:"#007ec7",marginTop:30,fontWeight:"bold"}
+                {color:"#FFF",marginTop:30,fontWeight:"bold"}
               ]}
             >
             METER CAPTURING
@@ -329,7 +501,7 @@ return (
 
       <View style={{backgroundColor:"#fff",marginLeft:3, borderRadius:15, borderLeftWidth:7,borderColor:"#007ec7",marginTop:10}}>
         <View style={{height:"42%"}}>
-        <Card style={{paddingTop: 50, paddingLeft:-19,height:"255%"}}>
+        <Card style={{paddingTop: 50, paddingLeft:-19,height:"240%"}}>
 
 
       {/* <View style={styles.container}>
@@ -456,6 +628,13 @@ return (
                   <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Print To PDF </Text>
               </Animatable.View>
               </TouchableOpacity>)}
+
+              
+              { isshown && (<TouchableOpacity onPress={() => setComplianceModal(true)}>
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Try Submiting Again </Text>
+              </Animatable.View>
+              </TouchableOpacity>)}
         </Card>
         
           </View>  
@@ -470,9 +649,7 @@ return (
             }}
           />
       </View>
-  
-
-    </View>
+    </ImageBackground>
 );
 }
 export default Capture

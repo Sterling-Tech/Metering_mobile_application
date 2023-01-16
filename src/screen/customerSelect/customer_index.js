@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, {createContext, useEffect, useState} from 'react';
-import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ImageBackground } from "react-native";
 import {Card} from "react-native-shadow-cards";
 import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -9,6 +9,8 @@ import {ApiManager} from '../../component/Auth/url';
 import Spinner from 'react-native-loading-spinner-overlay';
 import * as Animatable from 'react-native-animatable';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+
+
 
 const Customerselect = ({navigation,route}) => {
 //   const {userInfo, userInfos, splashLoading} = useContext(AuthContext);
@@ -27,7 +29,6 @@ const Customerselect = ({navigation,route}) => {
   const [flexDirection, setflexDirection] = useState("column");
   const [token, setToken] = useState();
   
-
   const data = userInfo;
   const datab = feedInfo;
   const datac = transInfo;
@@ -42,8 +43,7 @@ const Customerselect = ({navigation,route}) => {
   //   }
   //   return null;
   // };
-  
-const getData = async () => {
+const getDatas = async () => {
   try {
     const jsonValue = await AsyncStorage.getItem('userInfo')
     setToken(jsonValue)
@@ -59,7 +59,7 @@ const getData = async () => {
       .get(`${ApiManager}/get-all-districts`, {
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+            'Authorization': 'Bearer '+token
         },     
       })
       .then(res => {
@@ -82,13 +82,14 @@ const getData = async () => {
         setIsLoading(false);
       });
   };
+  // 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
   const Feeder = () => {
     setIsLoading(true);
     axios
       .get(`${ApiManager}/get-all-feeders-by-districts/?districtId=${value}`, {
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+            'Authorization': 'Bearer '+token
         },     
       })
       .then(res => {
@@ -117,7 +118,7 @@ const getData = async () => {
       .get(`${ApiManager}/get-feeder-transformer/?feederId=${valueb}`, {
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+            'Authorization': 'Bearer '+token
         },     
       })
       .then(res => {
@@ -144,7 +145,7 @@ const getData = async () => {
       .get(`${ApiManager}/get-customers-for-feeder-transformer/?transformerId=${valuec}`, {
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI'
+            'Authorization': 'Bearer '+token
         },     
       })
       .then(res => {
@@ -171,11 +172,11 @@ const getData = async () => {
       Feeder();
       Transformer();
       Custormer();
-      getData();
+      getDatas();
   }, [value,valueb,valuec,valued]);
-
+  const image = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
   return (
-      <View style={{backgroundColor:"#007ec7", height:"30%"}}>
+        <ImageBackground source={image} resizeMode="cover" style={{height:"30%",flex:1,justifyContent:"center"}}>
         <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
         <Spinner visible={isLoading} />
         <View>
@@ -188,15 +189,16 @@ const getData = async () => {
        
 
         <View>
-          <View style={{height:"110%"}}>
+          <View style={{height:"70%"}}>
           <View style={{alignItems:'center',justifyContent:'center',}}>
             {/* <Image style={{height:40}} source={require('../../assets/images/avatar.png')} /> */}
           
             
             </View>
-          <Card style={{margin:5,marginRight:-10,padding: 2,height:"110%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:10,marginBottom:15,fontWeight:"bold",lineHeight:100}]}>{route.params['param']['name']}</Text>
-            
+            {/*  */}
+          <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
+          <Text style={[styles.labels,{color:"#000",marginTop:7,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{route.params['param']['name']}</Text>
+          <Text style={[styles.labels,{color:"red",fontWeight:"bold", fontSize:16,marginBottom:10}]}>Please select the transformer Details To Procced</Text>
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
            BU Select
@@ -238,7 +240,8 @@ const getData = async () => {
             />
           )}
         />
-      </View>
+        
+       </View>
       <View style={styles.container}>
       <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
           Select Feeder
@@ -411,7 +414,7 @@ const getData = async () => {
         </View>
       </View>
       </View>
-      </View>
+      </ImageBackground>
   );
 }
 export default Customerselect;
