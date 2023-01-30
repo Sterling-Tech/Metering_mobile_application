@@ -34,24 +34,26 @@ const Login = () => {
 
     // const t = Buffer.from(tokens, 'base64').toString('utf8')
     // console.log(t)
+    // 'Authorization': 'Bearer '+Buffer.from(username+':'+password, 'utf-8').toString('base64'),
+    const bodyParam = {
+        login: username,
+        password:password,
+        table: "res_users"
+    };
     const login = () => {
         if (username && password !== null && username && password !== undefined){
             setIsLoading(true);
             axios
-            .get(`${ApiUrl}/customer/login/res.users`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer '+Buffer.from(username+':'+password, 'utf-8').toString('base64')
-                },
-            })
+            .post(`${ApiUrl}/signin`,bodyParam)
             .then(res => {
                 let userInfo = res.data;
-                if(userInfo.user_id !== 'False'){
-                    console.log(userInfo)
-                    setUserInfo(userInfo);
-                    var tokens = Buffer.from(username+':'+password, 'utf-8').toString('base64')
-                    AsyncStorage.setItem('userInfo', JSON.stringify(tokens));
-                    navigations.navigate("Customer",{"param":userInfo})
+                if(userInfo.data.user.user_id !== 'False'){
+                    //console.log(userInfo)
+                    setUserInfo(userInfo.data);
+                    //var tokens = Buffer.from(username+':'+password, 'utf-8').toString('base64')
+                    var tokens = userInfo.data.token
+                    AsyncStorage.setItem('userIn', tokens);
+                    navigations.navigate("Customer",{"param":userInfo.data.user})
                     setIsLoading(false);
                 } else{
                     alert("Incorrect Credentials Please Login with Your correct details")

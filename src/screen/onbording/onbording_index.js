@@ -21,7 +21,7 @@ const Onbording = ({navigation}) => {
                     <Text className="text-[#3C6072] font-base">Aple Moments</Text>
                 </View>
                     <View className="w-[400px] h-[420px] bg-[#007ec7] rounded-full absolute bottom-36 -right-36"></View>
-                   <View className="w-[400px] h-[420px] bg-[#E99265] rounded-full absolute -bottom-28 -left-36"></View>
+                   <View className="w-[400px] h-[420px] bg-[#0170b0] rounded-full absolute -bottom-28 -left-36"></View>
                     <View className="flex-1 relative items-center justify-center">
                         <Animatable.Image animation="fadeIn" easing="ease-in-out" source={HeroImage} className="w-full h-full object-cover mt-20"/>
                     <TouchableOpacity onPress={()=>navigation.navigate("Login")} className="absolute bottom-20 w-24 h-24 border-l-2 border-r-2 border-t-4 border-[#0063c7] rounded-full items-center justify-center">

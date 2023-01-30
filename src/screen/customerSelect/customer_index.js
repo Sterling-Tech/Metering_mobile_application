@@ -45,26 +45,23 @@ const Customerselect = ({navigation,route}) => {
   // };
 const getDatas = async () => {
   try {
-    const jsonValue = await AsyncStorage.getItem('userInfo')
+    const jsonValue = await AsyncStorage.getItem('userIn')
     setToken(jsonValue)
   } catch(e) {
     // error reading value
   }
 }
-
-
-  const BU = async (navigation) => {
+  // console.log(token)
+  // let tokens = token.toString('base64') 
+  const config = {
+    headers: {'Content-Type': 'application/json',Authorization: `Bearer ${token}`}
+  };
+  const BU = async () => {
     setIsLoading(true);
     await axios
-      .get(`${ApiManager}/get-all-districts`, {
-        headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer '+token
-        },     
-      })
+      .get(`${ApiManager}/get-all-districts`,config)
       .then(res => {
         let userInfo = res.data;
-        
         const array = []
         userInfo.data?.map((n) => 
           {array.push({ label: `${n.name}`, value: `${n.id}`}) }
@@ -168,11 +165,12 @@ const getDatas = async () => {
   };
 
   useEffect(() => {
-      BU();
-      Feeder();
-      Transformer();
-      Custormer();
-      getDatas();
+    getDatas();
+    BU(token);
+    Feeder();
+    Transformer();
+    Custormer();
+      
   }, [value,valueb,valuec,valued]);
   const image = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
   return (

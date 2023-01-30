@@ -44,9 +44,9 @@ const Capture = ({navigation, route}) => {
   const [complianceModal, setComplianceModal] = useState(false);
   const [selected, setSelected] = useState('')
   const [isvisible, setIsvisible] = useState(false)
-  const [isshown, setIsshown] = useState(true)
+  const [isshown, setIsshown] = useState(false)
   const [isOpen, setIsOpen] = useState(true);
-
+  const [token, setToken] = useState();
   const [image, setImage] = useState();
   const [images, setImages] = useState('https://images.assetsdelivery.com/compings_v2/doublerdesign/doublerdesign2001/doublerdesign200101434.jpg');
 // const {isLoading, account} = useContext(AuthContext);
@@ -129,7 +129,16 @@ let optionArray = ['option 1','option 2',' option 3','option 4', 'Cancel'];
 // const handleSnapPrees = () => {
 //   actionSheet.current?.show();
 // }
-const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI"
+const getDatas = async () => {
+  try {
+    const jsonValue = await AsyncStorage.getItem('userIn')
+    setToken(jsonValue)
+  } catch(e) {
+    // error reading value
+  }
+}
+
+// const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI"
 const config = {
   headers: {Authorization: `Bearer ${token}`}
 };
