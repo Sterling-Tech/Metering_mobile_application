@@ -25,6 +25,8 @@ import {getData} from '../../storage/local.storage'
 
 const Capture = ({navigation, route}) => {
   const account = route.params['acc']
+  const token = route.params['tokens']
+  
   // const account = []
   // return route.params['acc']?map(p => 
   //   {account.push({label: `${p.value}`, value: `${n.value}`})}
@@ -46,7 +48,7 @@ const Capture = ({navigation, route}) => {
   const [isvisible, setIsvisible] = useState(false)
   const [isshown, setIsshown] = useState(false)
   const [isOpen, setIsOpen] = useState(true);
-  const [token, setToken] = useState();
+  // const [token, setToken] = useState('');
   const [image, setImage] = useState();
   const [images, setImages] = useState('https://images.assetsdelivery.com/compings_v2/doublerdesign/doublerdesign2001/doublerdesign200101434.jpg');
 // const {isLoading, account} = useContext(AuthContext);
@@ -129,14 +131,7 @@ let optionArray = ['option 1','option 2',' option 3','option 4', 'Cancel'];
 // const handleSnapPrees = () => {
 //   actionSheet.current?.show();
 // }
-const getDatas = async () => {
-  try {
-    const jsonValue = await AsyncStorage.getItem('userIn')
-    setToken(jsonValue)
-  } catch(e) {
-    // error reading value
-  }
-}
+
 
 // const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI"
 const config = {
@@ -180,7 +175,7 @@ const select_printer = async ()  => {
   setSelected({ selectedPrinter })
 };
 const print_pdf = async () => {
-  console.log("this the values here",valuec)
+  // console.log("this the values here",valuec)
   const results = await RNHTMLtoPDF.convert({
     html: receipthtml(valuec),
     fileName: 'test',
@@ -224,7 +219,7 @@ const Sendinglar = () => {
     .catch(e => {
       if (e.response) {
         alert(e.response.data.message)
-        console.log(e.response.data);
+        // console.log(e.response.data);
         // console.log(e.response.status);
         // console.log(e.response.headers);
         
@@ -254,7 +249,15 @@ const handleSnapPrees = () => {
     ]
   );
 }
-
+// const getDatas = async () => {
+//   try {
+//     const jsonValue = await AsyncStorage.getItem('userIn')
+//     setToken(jsonValue)
+//   } catch(e) {
+//     // error reading value
+//   }
+// }
+// console.log("this the tokens",token)
 useEffect(() => {
   Lar();
 }, []);

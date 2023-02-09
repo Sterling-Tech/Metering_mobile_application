@@ -27,9 +27,9 @@ const Customerselect = ({navigation,route}) => {
 
   const [isLoading, setIsLoading] = useState(false);
   const [flexDirection, setflexDirection] = useState("column");
-  const [token, setToken] = useState();
+  const [token, setToken] = useState('');
   
-  const data = userInfo;
+  // const data = userInfo;
   const datab = feedInfo;
   const datac = transInfo;
   const datad = custormerInfo;
@@ -43,24 +43,21 @@ const Customerselect = ({navigation,route}) => {
   //   }
   //   return null;
   // };
-const getDatas = async () => {
-  try {
-    const jsonValue = await AsyncStorage.getItem('userIn')
-    setToken(jsonValue)
-  } catch(e) {
-    // error reading value
-  }
-}
-  // console.log(token)
-  // let tokens = token.toString('base64') 
-  const config = {
-    headers: {'Content-Type': 'application/json',Authorization: `Bearer ${token}`}
+
+  
+  // let tokens = token.toString('base64')
+  // let token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InRlc3RhZG1pbiIsImlhdCI6MTY0ODY0MDMzMH0.lalmlLLMNbCV99IGi6Nb7Lmoleu1WVEPsoiID2ZV3JI"
+  const config = (token) => {
+    return {
+      headers: {'Content-Type': 'application/json',Authorization: `Bearer ${token}`}
+    }
   };
-  const BU = async () => {
+  const BU = async (token) => {
     setIsLoading(true);
     await axios
-      .get(`${ApiManager}/get-all-districts`,config)
+      .get(`${ApiManager}/get-all-districts`,config(token))
       .then(res => {
+        console.log(res.data)
         let userInfo = res.data;
         const array = []
         userInfo.data?.map((n) => 
@@ -163,14 +160,24 @@ const getDatas = async () => {
         setIsLoading(false);
       });
   };
-
-  useEffect(() => {
-    getDatas();
+  
+  const all_fuction = (token) => {
     BU(token);
     Feeder();
     Transformer();
     Custormer();
-      
+  }
+  const getDatas = async () => {
+    try {
+      const jsonValue = await AsyncStorage.getItem('userIn')
+      setToken(jsonValue)
+      all_fuction(jsonValue)
+    } catch(e) {
+      // error reading value
+    }
+  }
+  useEffect(() => {
+    getDatas();
   }, [value,valueb,valuec,valued]);
   const image = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
   return (
@@ -207,7 +214,7 @@ const getDatas = async () => {
           selectedTextStyle={styles.selectedTextStyle}
           inputSearchStyle={styles.inputSearchStyle}
           iconStyle={styles.iconStyle}
-          data={data}
+          data={userInfo}
           baseColor="rgba(255, 255, 255, 1)" //for initial text color
           search
           value={value}
@@ -401,7 +408,7 @@ const getDatas = async () => {
                   <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
                 </TouchableOpacity> */}
               {/* onPress={() => {account(`${userInfo.token}`, acc_no, navigation);}} */}
-                <TouchableOpacity  onPress={()=>navigation.navigate("Capture", {acc: valued})} >
+                <TouchableOpacity  onPress={()=>navigation.navigate("Capture", {acc: valued,tokens:token})} >
                     <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:18,borderColor:'#007ec7'}]} >
                       <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Confirm Details </Text>
                     </Animatable.View>
