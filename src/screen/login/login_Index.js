@@ -129,10 +129,10 @@ const Login = () => {
                             <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Sign in to Account  </Text>
                        </Animatable.View>
                         </TouchableOpacity>
-                        
-                        {/* <TouchableOpacity onPress={()=>alert("login in progress")} style={[styles.social_btn,{backgroundColor:"#007ec7",width:340,marginBottom:0,borderColor:'#007ec7'}]} >
-                            <Image style={styles.social_img} source={require('../assets/images/light-logo.png')} />
-                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Sign in with Dumb  </Text>
+{/*                         
+                        <TouchableOpacity onPress={()=>alert("login in progress")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:0,borderColor:'#007ec7'}]} >
+                            <Image style={styles.social_img} source={require('../../assets/images/icon.png')} />
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Sign in with Dumb  </Text>
                         </TouchableOpacity> */}
 
                        

@@ -7,6 +7,7 @@ import Login from './login/login_Index';
 import Customerselect from './customerSelect/customer_index';
 import Capture from './cameraCapture/capture';
 import Webview from './webview';
+import Bills from './all_Bills/bills';
 
 const Stack = createNativeStackNavigator();
 
@@ -20,6 +21,7 @@ const Navigation = () => {
         <Stack.Screen name="Customer" component={Customerselect} />
         <Stack.Screen name="Capture" component={Capture} />
         <Stack.Screen name="Webview" component={Webview} />
+        <Stack.Screen name="Bills" component={Bills} />
       </Stack.Navigator>
     </NavigationContainer>
   );

@@ -21,9 +21,24 @@ import {AES} from 'react-native-crypto-js';
 import CryptoJS from 'react-native-crypto-js';
 import {storeObject} from '../../storage/local.storage'
 import {getData} from '../../storage/local.storage'
+import { useNavigation } from '@react-navigation/native';
+// import SQLite from 'react-native-sqlite-storage';
+import {openDatabase} from 'react-native-sqlite-storage';
 
-
+// const db = SQLite.openDatabase(
+//   {
+//       name: 'MainDB',
+//       location: 'default',
+//   },
+//   () => { },
+//   error => { console.log(error) }
+// );
+const db = openDatabase(
+  {
+    name: 'MainDB',
+  });
 const Capture = ({navigation, route}) => {
+  const navigations = useNavigation();
   const account = route.params['acc']
   const token = route.params['tokens']
   
@@ -46,7 +61,7 @@ const Capture = ({navigation, route}) => {
   const [complianceModal, setComplianceModal] = useState(false);
   const [selected, setSelected] = useState('')
   const [isvisible, setIsvisible] = useState(false)
-  const [isshown, setIsshown] = useState(false)
+  const [isshown, setIsshown] = useState(true)
   const [isOpen, setIsOpen] = useState(true);
   // const [token, setToken] = useState('');
   const [image, setImage] = useState();
@@ -258,10 +273,105 @@ const handleSnapPrees = () => {
 //   }
 // }
 // console.log("this the tokens",token)
+
+const createTable = () => {
+  db.transaction(txn => {
+      txn.executeSql(
+        `CREATE TABLE IF NOT EXISTS Billing_details (id INTEGER PRIMARY KEY AUTOINCREMENT, Image VARCHAR(1000), Account INTEGER, Par INTEGER)`,
+        [],
+        (sqlTxn : SQLTransaction, res:SQLResultSet) => {
+          console.log("TABLE HAS BEEN CREATED SUCCEFULLY")
+        },
+        error => {
+          console.log("ERROR ON CREATING TABELE" + error.message)
+        },
+      );
+  });
+};
+
+// const createTable = () => {
+//   db.transaction((tx) => {
+//       tx.executeSql(
+//           "CREATE TABLE IF NOT EXISTS "
+//           + "Billing_details "
+//           + "(ID INTEGER PRIMARY KEY AUTOINCREMENT, Image VARCHAR(1000), Account INTEGER, Par INTEGER);"
+//       );
+//   });
+// }
+const getData = () => {
+  try {
+      // AsyncStorage.getItem('UserData')
+      //     .then(value => {
+      //         if (value != null) {
+      //             navigation.navigate('Bills');
+      //         }
+      //     })
+      db.transaction((tx) => {
+          tx.executeSql(
+              "SELECT Account, Image, Par FROM Billing_details",
+              [],
+              (tx, results) => {
+                  var len = results.rows.length;
+                  if (len > 0) {
+                      navigation.navigate('Bills');
+                  }
+              }
+          )
+      })
+  } catch (error) {
+      console.log(error);
+  }
+}
+// const setData = async () => {
+//   if (account.length == 0 || valueb.length == 0 || image.length == 0) {
+//       Alert.alert('Warning!', 'Please write your data.')
+//   } else {
+//       try {
+//           // var user = {
+//           //     Name: name,
+//           //     Age: age
+//           // }
+//           // await AsyncStorage.setItem('UserData', JSON.stringify(user));
+//         await db.transaction(async (tx) => {
+//               // await tx.executeSql(
+//               //     "INSERT INTO Users (Name, Age) VALUES ('" + name + "'," + age + ")"
+//               // );
+//           await tx.executeSql(
+//             "INSERT INTO Billing_details (Account, Image, Par) VALUES (?,?)",
+//             [account, image, valueb]
+//           );
+//         })
+//         navigation.navigate('Bills');
+//       } catch (error) {
+//         alert(error)
+//         console.log(error);
+//       }
+//   }
+// }
+const setData = () => {
+  if (!account || !valueb || !image) {
+    alert('Warning!', 'Please write your data.');
+    return false;
+  }
+  db.transaction(txn => {
+    txn.executeSql(
+      `INSERT INTO Billing_details (Account, Image, Par) VALUES (?,?,?)`,
+      [account, image, valueb],
+      (sqlTxn : SQLTransaction, res:SQLResultSet) => {
+        console.log(`${account},${image},${valueb},added successfully`)
+      },
+      error => {
+        console.log("error on adding category category" + error.message);
+      },
+    );
+  });
+};
+const imageback = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
 useEffect(() => {
   Lar();
+  createTable();
+  getData()
 }, []);
-const imageback = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
 return (
   <ImageBackground source={imageback} resizeMode="cover" style={{height:"50%", padding: 9,flex:1,justifyContent:"center"}}>
     
@@ -386,15 +496,60 @@ return (
         )}
       />
       </View>
+
+
+      <View style={[styles.container,{marginTop:30}]}>
+      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:35,marginTop:-4 ,fontWeight:"bold"}]}>
+          Please Enter Lar
+        </Text>
+        
+      <TextInput
+        style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
+        placeholderStyle={styles.placeholderStyle}
+        selectedTextStyle={styles.selectedTextStyle}
+        inputSearchStyle={styles.inputSearchStyle}
+        iconStyle={styles.iconStyle}
+        value={larInfo?.map((n) =>
+          n.value
+        )} 
+        selectTextOnFocus={false}
+        maxHeight={300}
+        labelField="label"
+        valueField="value"
+        searchPlaceholder="Search..."
+        onFocus={() => setIsFocus(true)}
+        onBlur={() => setIsFocus(false)}
+        onChangeText={text => setValueb(text)} 
+        onChange={item => {
+          setValueb(item.value);
+          setIsFocus(false);
+        }}
+        renderLeftIcon={() => (
+          <AntDesign
+            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            color={isFocus ? 'black' : '#fff'}
+            background={"#007ec7"}
+            name="book"
+            size={15}
+          />
+        )}
+      />
+      </View>
         
 
               {/* <TouchableOpacity onPress={()=>navigation.navigate("Meter")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]} >     
                 <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
               </TouchableOpacity> */}
             
-              <TouchableOpacity onPress={() => {Sendinglar()}} >
+            <TouchableOpacity onPress={() => setData()} >
               <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
                   <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Submit Details </Text>
+              </Animatable.View>
+              </TouchableOpacity>
+
+              <TouchableOpacity onPress={() => navigations.navigate("Bills")} >
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Show All Bills </Text>
               </Animatable.View>
               </TouchableOpacity>
 
@@ -644,7 +799,7 @@ return (
               
               { isshown && (<TouchableOpacity onPress={() => setComplianceModal(true)}>
               <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
-                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Try Submiting Again </Text>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Use Offline </Text>
               </Animatable.View>
               </TouchableOpacity>)}
         </Card>

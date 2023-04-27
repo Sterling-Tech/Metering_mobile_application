@@ -1,6 +1,7 @@
 import axios from 'axios';
 import React, {createContext, useEffect, useState} from 'react';
-import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ImageBackground } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View,Image,StatusBar, ScrollView,TextInput, ImageBackground, Alert, Platform,PermissionsAndroid,Button,SafeAreaView } from "react-native";
+import Geolocation from '@react-native-community/geolocation';
 import {Card} from "react-native-shadow-cards";
 import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
@@ -9,10 +10,14 @@ import {ApiManager} from '../../component/Auth/url';
 import Spinner from 'react-native-loading-spinner-overlay';
 import * as Animatable from 'react-native-animatable';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
+import Modal from "react-native-modal";
+import Icon from 'react-native-vector-icons/FontAwesome'
 
 
 const Customerselect = ({navigation,route}) => {
+  const [ currentLongitude,setCurrentLongitude] = useState('...');
+  const [ currentLatitude,setCurrentLatitude] = useState('...');
+  const [ locationStatuse,setLocationStatuse] = useState('');
 //   const {userInfo, userInfos, splashLoading} = useContext(AuthContext);
   const [value, setValue] = useState(null);
   const [valueb, setValueb] = useState(null);
@@ -28,6 +33,58 @@ const Customerselect = ({navigation,route}) => {
   const [isLoading, setIsLoading] = useState(false);
   const [flexDirection, setflexDirection] = useState("column");
   const [token, setToken] = useState('');
+  
+
+  const [acct, setAcct] = useState('7503973208');
+  const [password, setPassword] = useState(null);
+  const [isModalVisible, setModalVisible] = useState(false);
+
+
+  const getOneTimeLocation = () => {
+    setLocationStatuse('Getting Location ...');
+    Geolocation.getCurrentPosition(
+      (position) => {
+        setLocationStatuse("You are Here");
+        const currentLongitudes = JSON.stringify(position.coords.longitude);
+                  
+        const currentLatitudes = JSON.stringify(position.coords.latitude);
+        setCurrentLongitude(currentLongitudes);
+        setCurrentLatitude(currentLatitudes);
+      },
+      (error) => {
+        setLocationStatuse(error.message);
+      },
+    )
+  }
+
+  const requestLocationPermision = async () => {
+
+    // if (Platform.OS = 'ios') {
+    //   getOneTimeLocation();
+    //   subscribeLocationLocation();
+    // }else{
+    try {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        {
+          title: 'Location Access Required',
+          massage: 'This App needs to Access your location',
+        },
+      );
+      if (granted === PermissionsAndroid.RESULTS.GRANTED){
+        getOneTimeLocation();
+        // subscribeLocationLocation();
+      }else{
+        setLocationStatuse("Permission Denied");
+      }
+    }catch (error){
+      alert(error)
+    }
+    // }
+  };
+  const toggleModal = () => {
+    setModalVisible(!isModalVisible);
+  };
   
   // const data = userInfo;
   const datab = feedInfo;
@@ -57,7 +114,7 @@ const Customerselect = ({navigation,route}) => {
     await axios
       .get(`${ApiManager}/get-all-districts`,config(token))
       .then(res => {
-        console.log(res.data)
+        // console.log(res.data)
         let userInfo = res.data;
         const array = []
         userInfo.data?.map((n) => 
@@ -106,6 +163,95 @@ const Customerselect = ({navigation,route}) => {
         setIsLoading(false);
       });
   };
+  const configure = {
+    headers: {Authorization: `Bearer ${token}`}
+  };
+  
+  const bodyParameter = {
+    lar:currentLatitude,
+    long:currentLongitude,
+    account:acct,
+  };
+
+
+const SubmitGeo = () => {
+    if (acct !== null && acct !== undefined){
+        setIsLoading(true);
+        axios
+        .put(`${ApiManager}/latitude/update`,bodyParameter,configure)
+        .then(res => {
+            let userInfo = res.response;
+            alert("this one",userInfo,res)
+            // if(userInfo !== 'False'){
+            //   alert(userInfo)
+                
+            //     setIsLoading(false);
+            // } else{
+            //     alert("Incorrect Credentials Please Login with Your correct details")
+            //     setIsLoading(false);
+            // }
+        })
+        .catch(e => {
+            if (e.response) {
+            alert(e.response.message)
+            console.log(e.response);
+            // console.log(e.response.status);
+            // console.log(e.response.headers);
+            }
+            setIsLoading(false);
+        });
+        
+    } else{
+        alert("Somthing when't Wrong Please Check Your Credentials.")
+      }
+    
+    //   .catch(e => {
+    //     console.log(`login error ${e}`);
+    //     setIsLoading(false);
+    //     alert(`Somthing when't Wrong Please Check Your Credentials. ${e}`)
+    //   });
+  };
+
+  // const SubmitGeo = () => {
+  //   setIsLoading(true);
+  //   axios
+  //     .put(`${ApiManager}/latitude/update`,bodyParameter,configure)
+  //     .then(res => {
+  //       console.log("this the returned response",res)
+  //       if (res.status == 200){
+  //         alert(res.response)
+  //         console.log("this the returned response",res)
+  //         // const response = res.data
+  //         // if (response.status == true){
+  //           // let valuec = response.data;
+  //           // console.log("this the returned response",valuec)
+  //           // setValuec(valuec);
+  //           // AsyncStorage.setItem('valuec', JSON.stringify(valuec));
+  //           setIsvisible(true)
+  //         // } else{
+  //         //     let value = await storeObject("itemKey", {bodyParameter: bodyParameter});
+  //         //     alert("please check your network something wen't wrong")
+  //             // setIsshown(true)
+  //           // console.log("this the result return",value)
+  //         // }
+  //       } else{
+  //         alert("please check your network something wen't wrong")
+  //       }
+  //       setIsLoading(false);
+  //     })
+  //     // .catch(e => {
+  //     //   if (e.response) {
+  //     //     alert("tis it",e.response.data.message)
+  //     //     // console.log(e.response.data);
+  //     //     // console.log(e.response.status);
+  //     //     // console.log(e.response.headers);
+          
+  //     //   }
+  //     //   setIsLoading(false);
+  //     // });
+  // };
+
+  
   const  Transformer = async() => {
     setIsLoading(true);
     await axios
@@ -176,8 +322,12 @@ const Customerselect = ({navigation,route}) => {
       // error reading value
     }
   }
-  useEffect(() => {
+  useEffect(() =>{
     getDatas();
+    requestLocationPermision();
+    return () => {
+      Geolocation.clearWatch();
+    };
   }, [value,valueb,valuec,valued]);
   const image = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
   return (
@@ -202,7 +352,7 @@ const Customerselect = ({navigation,route}) => {
             </View>
             {/*  */}
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:7,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{route.params['param']['name']}</Text>
+          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{route.params['param']['name']}</Text>
           <Text style={[styles.labels,{color:"red",fontWeight:"bold", fontSize:16,marginBottom:10}]}>Please select the transformer Details To Procced</Text>
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
@@ -403,21 +553,82 @@ const Customerselect = ({navigation,route}) => {
       </View> */}
           
           
-
+          <TouchableOpacity onPress={()=>navigation.navigate("Capture", {acc: valued,tokens:token})}style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:20, marginLeft:27, borderColor:'#007ec7'}]} >
+                            <Image style={styles.social_img} source={require('../../assets/images/icon.png')} />
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Confirm Details </Text>
+                        </TouchableOpacity>
                 {/* <TouchableOpacity onPress={()=>navigation.navigate("Meter")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]} >     
                   <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
                 </TouchableOpacity> */}
               {/* onPress={() => {account(`${userInfo.token}`, acc_no, navigation);}} */}
-                <TouchableOpacity  onPress={()=>navigation.navigate("Capture", {acc: valued,tokens:token})} >
-                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:18,borderColor:'#007ec7'}]} >
-                      <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Confirm Details </Text>
+                <TouchableOpacity onPress={toggleModal} style={{marginLeft:6}}>
+                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:0,borderColor:'#007ec7'}]} >
+                      <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >GPS Location Capture</Text>
                     </Animatable.View>
                 </TouchableOpacity>
+                
           </Card>
             
             </View>
         </View>
       </View>
+
+
+      <Modal isVisible={isModalVisible}>
+        <View style={{ flex: 1 }}>
+        <View style={{backgroundColor:"#fff" }}>
+          {/* <Text>Hello!</Text> */}
+          <View style={{marginTop:27}}>
+                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>Account/Meter..</Text>
+                    <View style={{flexDirection:'row',justifyContent:'center', marginLeft:19,alignItems:'center',backgroundColor:'#ededed',width:'90%',borderRadius:10,paddingLeft:20}} >
+                        <TextInput value={acct} onChangeText={text => setAcct(text)} style={styles.input} placeholder="Please enter your Account/Meter here.." placeholderTextColor="#818181" />
+                        <Icon name="lock" size={25} color="#818181" />
+                    </View>
+                    </View>
+
+{/* 
+                    <View style={{marginTop:35}}>
+                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>Email Address..</Text>
+                    <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center', marginLeft:19, borderColor:'#000',backgroundColor:'#ededed',width:'90%',borderRadius:10,height:58,paddingLeft:20}} >
+                        
+                        <TextInput value={username} onChangeText={text => setUsername(text)} style={[styles.input,{border:"none"}]} placeholder="Please enter your email address here.." placeholderTextColor="#818181" />
+                        <Icon name="envelope" size={20} color="#818181" />
+                    </View>
+                    </View> */}
+                    <View style={{marginTop:27}}>
+                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>CurrentLatitude..</Text>
+                    <View style={{flexDirection:'row',justifyContent:'center', marginLeft:19,alignItems:'center',backgroundColor:'#ededed',width:'90%',borderRadius:10,paddingLeft:20}} >
+                        <TextInput value={currentLatitude} style={styles.input} placeholder="Please enter your currentLongitude.." placeholderTextColor="#818181" />
+                        <Icon name="lock" size={25} color="#818181" />
+                    </View>
+                    </View>
+                    <View style={{marginTop:35}}>
+                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>CurrentLongitude..</Text>
+                    <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center', marginLeft:19, borderColor:'#000',backgroundColor:'#ededed',width:'90%',borderRadius:10,height:58,paddingLeft:20}} >
+                        
+                        <TextInput value={currentLongitude}  style={[styles.input,{border:"none"}]} placeholder="Please enter your currentLongitude.." placeholderTextColor="#818181" />
+                        <Icon name="envelope" size={20} color="#818181" />
+                    </View>
+                    </View>
+
+            
+            <View style={{flexDirection:'column',alignItems:'center',width:'95%',marginTop:30}} >
+                        <TouchableOpacity onPress={()=>SubmitGeo()} >
+                           <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]}>
+                            <Animatable.Image animation="fadeIn" easing="ease-in-out"  style={styles.social_img} source={require('../../assets/images/icon.png')} />
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Submit Details </Text>
+                       </Animatable.View>
+                        </TouchableOpacity>
+                        
+                       
+
+                       
+                    </View>
+
+          <Button title="Close" onPress={toggleModal} />
+        </View>
+        </View>
+      </Modal>
       </View>
       </ImageBackground>
   );
@@ -521,4 +732,9 @@ const styles = StyleSheet.create({
     fontSize: 24,
     
   },
+  social_img:{
+    width:25,
+    height:25,
+    marginLeft:15
+}
 });

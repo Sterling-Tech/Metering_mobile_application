@@ -1,6 +1,6 @@
 import React from 'react';
 import {StatusBar} from 'react-native';
-import Navigation from '../metering/src/screen/navigation';
+import Navigation from '../Metering_mobile_application/src/screen/navigation';
 import { TailwindProvider } from 'tailwindcss-react-native';
 const App = () => {
   return (
