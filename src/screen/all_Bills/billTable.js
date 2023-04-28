@@ -47,7 +47,7 @@ const Tables = () => {
   
     const [feed,setFeed] = useState([]);
     const [originalfeed,originalsetFeed] = useState([]);
-    const [loading,setLoading] = useState(true);
+    const [loading,setLoading] = useState(false);
     const [result, setResult] = useState([]);
   
     // const fetchData = ()=>{
@@ -174,7 +174,9 @@ const Tables = () => {
             console.log(error);
         }
     }
-    
+    const sendDataoffling = () => {
+
+    }
     return (
         <View style={styles.container}>
 
@@ -205,14 +207,14 @@ const Tables = () => {
               <FlatList
                 data={result}
                 keyExtraction={(item,index)=>{return item.id.toString()}}
-                onRefresh={()=>fetchData()}
-                refreshing={loading}
+                // onRefresh={()=>fetchData()}
+                // refreshing={loading}
                 contentContainerStyle={{
                   padding:SPACING,
                   paddingTop: StatusBar.currentHeight || 42
                 }}
                 renderItem={({item, index}) => {
-                  return <TouchableOpacity onPress={() => navigation.navigate('Notifications', {'screen': 'Details', params: item})}>
+                  return <TouchableOpacity onPress={() => navigations.navigate('Notifications', {'screen': 'Details', params: item})}>
                   <View style={{flexDirection:'row',padding:SPACING, marginBottom:SPACING, backgroundColor:'rgba(255,255,255,0.8)', borderRadius:12,
                       shadowColor:"#000",
                       shadowOffset: {

@@ -12,7 +12,7 @@ const Splashscreen = ({ navigation }) =>{
             <StatusBar barStyle="light-content" hidden={false} backgroundColor="#007ec7" />
             <Image source={require('../../assets/images/icon.png')} style={{width:130,height:100}}  />    
             <Text style={{fontFamily:'OpenSans-Bold',fontSize:25, lineHeight:60, color:Colors.white}} >APLE METERING</Text>
-             <Spinner visible={true} />
+             <Spinner visible={false} />
         </View>
         
     );

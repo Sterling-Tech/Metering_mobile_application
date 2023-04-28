@@ -97,6 +97,7 @@ const Capture = ({navigation, route}) => {
 // };
 
 const takephotofromcamera = () =>{
+  
   ImagePicker.openCamera({
     width: 300,
     height: 400,
@@ -159,7 +160,7 @@ const bodyParameter = {
   image:image,
 };
 const Lar = () => {
-  setIsLoading(true);
+  setIsLoading(false);
   axios
     .get(`${ApiManager}/get-customers-lar/?acc_no=${account}`, {
       headers: {
@@ -208,7 +209,7 @@ const trigger = (valuec) => {
 };
 
 const Sendinglar = () => {
-  setIsLoading(true);
+  setIsLoading(false);
   axios
     .post(`${ApiManager}/post-customers-info`,bodyParameter,config)
     .then(async res => {
@@ -350,7 +351,7 @@ const getData = () => {
 // }
 const setData = () => {
   if (!account || !valueb || !image) {
-    alert('Warning!', 'Please write your data.');
+    alert('Warning! Please write your data.');
     return false;
   }
   db.transaction(txn => {
@@ -360,6 +361,7 @@ const setData = () => {
       (sqlTxn : SQLTransaction, res:SQLResultSet) => {
         console.log(`${account},${image},${valueb},added successfully`)
       },
+      alert('data successfully uploaded')
       error => {
         console.log("error on adding category category" + error.message);
       },

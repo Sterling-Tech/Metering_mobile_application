@@ -168,7 +168,7 @@ const Customerselect = ({navigation,route}) => {
   };
   
   const bodyParameter = {
-    lar:currentLatitude,
+    lat:currentLatitude,
     long:currentLongitude,
     account:acct,
   };
@@ -180,8 +180,9 @@ const SubmitGeo = () => {
         axios
         .put(`${ApiManager}/latitude/update`,bodyParameter,configure)
         .then(res => {
-            let userInfo = res.response;
-            alert("this one",userInfo,res)
+            let userInfo = res.data.response;
+            alert("successfully "+ userInfo)
+            setIsLoading(false);
             // if(userInfo !== 'False'){
             //   alert(userInfo)
                 
@@ -212,6 +213,43 @@ const SubmitGeo = () => {
     //   });
   };
 
+
+const bodyParameters = {
+  col:"acc_no",
+  searchVal:acct,
+  lat2:currentLatitude,
+  lon2:currentLongitude,
+  accepteddist: 5
+};
+
+const Checkgeofencing = () => {
+    if (valued !== null && valued !== undefined){
+        setIsLoading(true);
+        axios
+        .post(`${ApiManager}/geofencing`,bodyParameters,configure)
+        .then(res => {
+            let userInfo = res.data.response;
+            let userdistance = res.data.distancediff;
+            if(userInfo == false){
+              alert(userInfo+"! sorry you are "+userdistance+" away from Building")
+              setIsLoading(false);
+            }else{
+              navigation.navigate("Capture", {acc: valued,tokens:token})
+            }
+            // console.log("this one",userInfo)
+        })
+        .catch(e => {
+            if (e.response) {
+            alert(e.response.message)
+            console.log(e.response);
+            }
+            setIsLoading(false);
+        });
+        
+    } else{
+        alert("Somthing when't Wrong Please Check Your Credentials.")
+      }
+  };
   // const SubmitGeo = () => {
   //   setIsLoading(true);
   //   axios
@@ -552,8 +590,9 @@ const SubmitGeo = () => {
       />
       </View> */}
           
-          
-          <TouchableOpacity onPress={()=>navigation.navigate("Capture", {acc: valued,tokens:token})}style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:20, marginLeft:27, borderColor:'#007ec7'}]} >
+
+                         
+          <TouchableOpacity onPress={()=>Checkgeofencing()}style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:20, marginLeft:27, borderColor:'#007ec7'}]} >
                             <Image style={styles.social_img} source={require('../../assets/images/icon.png')} />
                             <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Confirm Details </Text>
                         </TouchableOpacity>
@@ -581,7 +620,7 @@ const SubmitGeo = () => {
           <View style={{marginTop:27}}>
                     <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>Account/Meter..</Text>
                     <View style={{flexDirection:'row',justifyContent:'center', marginLeft:19,alignItems:'center',backgroundColor:'#ededed',width:'90%',borderRadius:10,paddingLeft:20}} >
-                        <TextInput value={acct} onChangeText={text => setAcct(text)} style={styles.input} placeholder="Please enter your Account/Meter here.." placeholderTextColor="#818181" />
+                        <TextInput value={valued} onChangeText={text => setAcct(text)} style={styles.input} placeholder="Please enter your Account/Meter here.." placeholderTextColor="#818181" />
                         <Icon name="lock" size={25} color="#818181" />
                     </View>
                     </View>
