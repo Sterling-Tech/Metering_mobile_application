@@ -5,7 +5,7 @@ import { WebView } from 'react-native-webview';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // import {AuthContext} from '../constants/AuthContext'
 import {ApiManager} from '../../component/Auth/url';
-import Spinner from 'react-native-loading-spinner-overlay';
+// import Spinner from 'react-native-loading-spinner-overlay';
 import * as Animatable from 'react-native-animatable';
 import { receipthtml } from './receipt';
 

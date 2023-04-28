@@ -209,7 +209,7 @@ const trigger = (valuec) => {
 };
 
 const Sendinglar = () => {
-  setIsLoading(false);
+  setIsLoading(true);
   axios
     .post(`${ApiManager}/post-customers-info`,bodyParameter,config)
     .then(async res => {
@@ -361,7 +361,7 @@ const setData = () => {
       (sqlTxn : SQLTransaction, res:SQLResultSet) => {
         console.log(`${account},${image},${valueb},added successfully`)
       },
-      alert('data successfully uploaded')
+      alert('data successfully uploaded'),
       error => {
         console.log("error on adding category category" + error.message);
       },

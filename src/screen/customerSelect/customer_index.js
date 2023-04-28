@@ -7,7 +7,7 @@ import { Dropdown } from 'react-native-element-dropdown';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 // import {AuthContext} from '../constants/AuthContext'
 import {ApiManager} from '../../component/Auth/url';
-import Spinner from 'react-native-loading-spinner-overlay';
+// import Spinner from 'react-native-loading-spinner-overlay';
 import * as Animatable from 'react-native-animatable';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Modal from "react-native-modal";
@@ -371,7 +371,7 @@ const Checkgeofencing = () => {
   return (
         <ImageBackground source={image} resizeMode="cover" style={{height:"30%",flex:1,justifyContent:"center"}}>
         <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
-        <Spinner visible={isLoading} />
+        {/* <Spinner visible={isLoading} /> */}
         <View>
         <View style={{justifyContent:"center",alignItems:"center",marginBottom:20}}>
         <Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />
