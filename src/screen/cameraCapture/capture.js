@@ -160,7 +160,7 @@ const bodyParameter = {
   image:image,
 };
 const Lar = () => {
-  setIsLoading(false);
+  setIsLoading(true);
   axios
     .get(`${ApiManager}/get-customers-lar/?acc_no=${account}`, {
       headers: {
@@ -170,7 +170,7 @@ const Lar = () => {
     })
     .then(res => {
       let larInfo = res.data;
-      // console.log('this io ',larInfo);
+      console.log('this io ooooooooooooooooooooooooooooooooooo',res);
       const array = []
       larInfo.data?.map((n) => 
         {array.push({ label: `${n.lar}`, value: `${n.lar}`})}
@@ -372,7 +372,7 @@ const imageback = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180
 useEffect(() => {
   Lar();
   createTable();
-  getData()
+  // getData()
 }, []);
 return (
   <ImageBackground source={imageback} resizeMode="cover" style={{height:"50%", padding: 9,flex:1,justifyContent:"center"}}>
@@ -465,7 +465,7 @@ return (
 
     <View style={[styles.container,{marginTop:30}]}>
       <Text style={[styles.label,{ color: '#aeaeae',marginLeft:35,marginTop:-4 ,fontWeight:"bold"}]}>
-          Please Enter PAR
+          Your Entered PAR
         </Text>
         
       <TextInput
@@ -479,7 +479,6 @@ return (
         maxHeight={300}
         labelField="label"
         valueField="value"
-        searchPlaceholder="Search..."
         onFocus={() => setIsFocus(true)}
         onBlur={() => setIsFocus(false)}
         onChangeText={text => setValueb(text)} 
@@ -502,10 +501,14 @@ return (
 
       <View style={[styles.container,{marginTop:30}]}>
       <Text style={[styles.label,{ color: '#aeaeae',marginLeft:35,marginTop:-4 ,fontWeight:"bold"}]}>
-          Please Enter Lar
+          Your Entered Lar:
+    
+          {larInfo?.map((n) =>
+          n.value
+        )} 
         </Text>
         
-      <TextInput
+      {/* <TextInput
         style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
         placeholderStyle={styles.placeholderStyle}
         selectedTextStyle={styles.selectedTextStyle}
@@ -519,7 +522,7 @@ return (
         labelField="label"
         valueField="value"
         searchPlaceholder="Search..."
-        onFocus={() => setIsFocus(true)}
+        onFocus={() => setIsFocus(false)}
         onBlur={() => setIsFocus(false)}
         onChangeText={text => setValueb(text)} 
         onChange={item => {
@@ -535,7 +538,7 @@ return (
             size={15}
           />
         )}
-      />
+      /> */}
       </View>
         
 
@@ -786,11 +789,8 @@ return (
                 <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
               </TouchableOpacity> */}
             
-              <TouchableOpacity onPress={() => {Sendinglar()}} >
-              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:30,borderColor:'#007ec7'}]}>
-                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Submit Details </Text>
-              </Animatable.View>
-              </TouchableOpacity>
+              
+    
 
               { isvisible && (<TouchableOpacity onPress={() => {trigger(valuec);}} >
               <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
@@ -798,12 +798,20 @@ return (
               </Animatable.View>
               </TouchableOpacity>)}
 
+              <View style={{flexDirection:"row",marginLeft:-8}}>
+              <TouchableOpacity onPress={() => {Sendinglar()}} >
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:150,height:50,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
+                  <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Submit Details </Text>
+              </Animatable.View>
+              </TouchableOpacity>
               
               { isshown && (<TouchableOpacity onPress={() => setComplianceModal(true)}>
-              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
+              <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#007ec7",width:150,height:50,marginBottom:0,marginTop:20,borderColor:'#007ec7'}]}>
                   <Text style={{width:'100%',marginLeft: 10,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >Use Offline </Text>
               </Animatable.View>
               </TouchableOpacity>)}
+
+              </View>
         </Card>
         
           </View>  

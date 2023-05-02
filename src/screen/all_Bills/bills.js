@@ -56,8 +56,8 @@ const Bills = () => {
 
     const [index, setIndex] = React.useState(0);
     const [routes] = React.useState([
-      { key: 'first', title: 'TABLE' },
-      { key: 'second', title: 'GEO MAP' },
+      { key: 'first', title: 'ACCOUNTS' },
+      { key: 'second', title: 'ACCOUNTS MAP' },
     ]);
 
 

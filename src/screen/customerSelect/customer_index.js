@@ -216,7 +216,7 @@ const SubmitGeo = () => {
 
 const bodyParameters = {
   col:"acc_no",
-  searchVal:acct,
+  searchVal:valued,
   lat2:currentLatitude,
   lon2:currentLongitude,
   accepteddist: 5
@@ -231,7 +231,7 @@ const Checkgeofencing = () => {
             let userInfo = res.data.response;
             let userdistance = res.data.distancediff;
             if(userInfo == false){
-              alert(userInfo+"! sorry you are "+userdistance+" away from Building")
+              alert("you are "+userdistance+" away from the Building. you are required to be within 5 meters")
               setIsLoading(false);
             }else{
               navigation.navigate("Capture", {acc: valued,tokens:token})
