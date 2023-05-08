@@ -11,13 +11,16 @@ import {ApiManager} from '../../component/Auth/url';
 import * as Animatable from 'react-native-animatable';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Modal from "react-native-modal";
-import Icon from 'react-native-vector-icons/FontAwesome'
+import Icon from 'react-native-vector-icons/FontAwesome';
+import { useNavigation } from '@react-navigation/native';
 
 
-const Customerselect = ({navigation,route}) => {
+const Customerselect = () => {
+  const navigation = useNavigation();
   const [ currentLongitude,setCurrentLongitude] = useState('...');
   const [ currentLatitude,setCurrentLatitude] = useState('...');
   const [ locationStatuse,setLocationStatuse] = useState('');
+  const [username, setUsername] = useState('');
 //   const {userInfo, userInfos, splashLoading} = useContext(AuthContext);
   const [value, setValue] = useState(null);
   const [valueb, setValueb] = useState(null);
@@ -358,10 +361,44 @@ const Checkgeofencing = () => {
       all_fuction(jsonValue)
     } catch(e) {
       // error reading value
+      Alert.alert(
+        {
+          title:"Token",
+          message:"Error in reading token",
+          button:[ {
+            text:"OK",
+            onPress: ()=>{
+              navigation.navigate('Login')
+            }
+          }]
+        }
+      )
+    }
+  }
+  const getUsername = async () =>{
+    try{
+    const user = await AsyncStorage.getItem('userInfo');
+    return setUsername((JSON.parse(user)).name);
+    }
+    catch(e){
+      Alert.alert(
+        {
+          title:"User",
+          message:"Error in reading User details",
+          button:[ {
+            text:"OK",
+            onPress: ()=>{
+              navigation.navigate('Login')
+            }
+          }]
+        }
+      )
+
     }
   }
   useEffect(() =>{
     getDatas();
+    getUsername();
     requestLocationPermision();
     return () => {
       Geolocation.clearWatch();
@@ -390,7 +427,7 @@ const Checkgeofencing = () => {
             </View>
             {/*  */}
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{route.params['param']['name']}</Text>
+          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{username}</Text>
           <Text style={[styles.labels,{color:"red",fontWeight:"bold", fontSize:16,marginBottom:10}]}>Please select the transformer Details To Procced</Text>
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>

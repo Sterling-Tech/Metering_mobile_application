@@ -40,39 +40,65 @@ const Login = () => {
         password:password,
         table: "res_users"
     };
-    const login = () => {
+    const login = async() => {
+        try{
         if (username && password !== null && username && password !== undefined){
             setIsLoading(true);
-            axios
-            .post(`${ApiUrl}/signin`,bodyParam)
-            .then(res => {
+            let res = await axios.post(`${ApiUrl}/signin`,bodyParam);
                 let userInfo = res.data;
                 if(userInfo.data.user.user_id !== 'False'){
                     //console.log(userInfo)
                     setUserInfo(userInfo.data);
                     //var tokens = Buffer.from(username+':'+password, 'utf-8').toString('base64')
                     var tokens = userInfo.data.token
-                    AsyncStorage.setItem('userIn', tokens);
-                    navigations.navigate("Customer",{"param":userInfo.data.user})
+                    await AsyncStorage.setItem('userIn', tokens);
+                    await AsyncStorage.setItem('userInfo', JSON.stringify(userInfo.data.user));
+                    navigations.navigate("Customer")
                     setIsLoading(false);
                 } else{
-                    alert("Incorrect Credentials Please Login with Your correct details")
+                    Alert.alert(
+                        {
+                          title:"Login Error",
+                          message:"Incorrect Credentials Please Login with Your correct details",
+                          button:[ {
+                            text:"OK",
+                            onPress: ()=>{
+                
+                            }
+                          }]
+                        }
+                      );
+                   
                     setIsLoading(false);
                 }
-            })
-            .catch(e => {
-                if (e.response) {
-                alert(e.response.data.message)
-                console.log(e.response.data);
-                // console.log(e.response.status);
-                // console.log(e.response.headers);
-                }
-                setIsLoading(false);
-            });
+            
+            
             
         } else{
-            alert("Somthing when't Wrong Please Check Your Credentials.")
+            Alert.alert(
+                {
+                  title:"Login Error",
+                  message:"Somthing when't Wrong Please Check Your Credentials.",
+                  button:[ {
+                    text:"OK",
+                    onPress: ()=>{
+        
+                    }
+                  }]
+                }
+              );
+         
             }
+        }
+        catch(e){
+            if (e.response) {
+            alert(e.response.data.message)
+            console.log('errors',e.response.data);
+            // console.log(e.response.status);
+            // console.log(e.response.headers);
+            }
+            setIsLoading(false);
+        }
         
         //   .catch(e => {
         //     console.log(`login error ${e}`);
