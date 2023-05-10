@@ -10,6 +10,7 @@ import Capture from './cameraCapture/capture';
 import Webview from './webview';
 import Bills from './all_Bills/bills';
 import {isLoggedin} from '../services';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 
@@ -48,11 +49,15 @@ const StackwithoutLogin=() =>{
 
 const Navigation =  () => {
   const [login, SetLogin] = React.useState(false);  
+  const [token, Settoken] = React.useState('');  
+  const [user, Setuser] = React.useState('');  
   React.useEffect(()=>{
+    /*
     isLoggedin().then((val)=>{
       SetLogin(val)
     })
-    /*
+    */
+    
   AsyncStorage.getItem('userIn').then(val => { 
     console.log('val', val);
     Settoken(val);
@@ -61,6 +66,7 @@ const Navigation =  () => {
   AsyncStorage.getItem('userInfo').then(vals =>{
     Setuser(vals)
   });
+  console.log('token', token);
   if(!token || !user){
     SetLogin(false)
 
@@ -68,7 +74,7 @@ const Navigation =  () => {
   else{
     SetLogin(true);
   }
-  */
+  
       //const value = isLoggedin();
       //SetLogin(value);
       //console.log('value', login);
