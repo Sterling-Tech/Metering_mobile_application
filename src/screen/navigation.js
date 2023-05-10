@@ -9,6 +9,8 @@ import Customerselect from './customerSelect/customer_index';
 import Capture from './cameraCapture/capture';
 import Webview from './webview';
 import Bills from './all_Bills/bills';
+import {isLoggedin} from '../services';
+
 
 
 const Stack = createNativeStackNavigator();
@@ -42,30 +44,47 @@ const StackwithoutLogin=() =>{
 
 }
 
-const isLoggedin = async () =>{
-  
-  try{
-  const token = await AsyncStorage.getItem('userIn');
-  const user = await AsyncStorage.getItem('userInfo');
-  if(token && user){
-      return true
+
+
+const Navigation =  () => {
+  const [login, SetLogin] = React.useState(false);  
+  React.useEffect(()=>{
+    isLoggedin().then((val)=>{
+      SetLogin(val)
+    })
+    /*
+  AsyncStorage.getItem('userIn').then(val => { 
+    console.log('val', val);
+    Settoken(val);
+  });
+
+  AsyncStorage.getItem('userInfo').then(vals =>{
+    Setuser(vals)
+  });
+  if(!token || !user){
+    SetLogin(false)
+
   }
   else{
-      return false
-
+    SetLogin(true);
   }
-}
-catch(e){
-  //handle error display
+  */
+      //const value = isLoggedin();
+      //SetLogin(value);
+      //console.log('value', login);
 
-}
-}
+    
+    
 
-const Navigation = () => {
+  },[]);
   
   return (
     <NavigationContainer>
-      {isLoggedin()?<StackwithoutLogin/>:<StackwithLogin/>}
+      {
+        //console.log('value',login)
+        login?<StackwithoutLogin/>:<StackwithLogin/>
+      }
+     
      
     </NavigationContainer>
   );
