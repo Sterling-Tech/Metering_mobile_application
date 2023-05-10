@@ -64,16 +64,17 @@ const Navigation =  () => {
   });
 
   AsyncStorage.getItem('userInfo').then(vals =>{
-    Setuser(vals)
+    Setuser(vals);
+    if(!token || !user){
+      SetLogin(false)
+  
+    }
+    else{
+      SetLogin(true);
+    }
   });
   console.log('token', token);
-  if(!token || !user){
-    SetLogin(false)
 
-  }
-  else{
-    SetLogin(true);
-  }
   
       //const value = isLoggedin();
       //SetLogin(value);
