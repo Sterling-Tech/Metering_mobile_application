@@ -7,6 +7,7 @@ import Onbording from './onbording/onbording_index';
 import Login from './login/login_Index';
 import Customerselect from './customerSelect/customer_index';
 import Capture from './cameraCapture/capture';
+import Swetch from './AccountSwitch/index';
 import Webview from './webview';
 import Bills from './all_Bills/bills';
 import {isLoggedin} from '../services';
@@ -26,6 +27,7 @@ const StackwithLogin=() =>{
     <Stack.Screen name="Capture" component={Capture} />
     <Stack.Screen name="Webview" component={Webview} />
     <Stack.Screen name="Bills" component={Bills} />
+    <Stack.Screen name="Swetch" component={Swetch} />
   </Stack.Navigator>
 
   )

@@ -408,8 +408,40 @@ const Checkgeofencing = () => {
   return (
         <ImageBackground source={image} resizeMode="cover" style={{height:"30%",flex:1,justifyContent:"center"}}>
         <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
-        {/* <Spinner visible={isLoading} /> */}
+        {/* <Spinner visible={isLoading} /> FFFFFF50*/}
+        <View style={{flexDirection:"row",width:'100%',height:'10%',marginTop:-20,paddingLeft:20,paddingRight:20,backgroundColor:"rgba(0,0,0,0.5)"}}>
+        {/*<Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />*/}
+        <View style={{flexDirection:"row",marginTop:30}}>
+          <Text>
+             <AntDesign
+            style={[styles.icon,{borderRadius:6,padding:5}]}
+            color={isFocus ? 'black' : '#fff'}
+            background={"#007ec7"}
+            name="fastbackward"
+            size={15}
+          />
+          
+          </Text> 
+          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:16}}>
+          
+           {username}
+          
+          </Text> 
+          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:14}}>Todays, 12:37pm</Text>
+        </View>
+         
+        <View style={{flexDirection:"row",justifyContent:"flex-end",marginTop:30,flex:1}}>
+          <Text><AntDesign
+            style={[styles.icon,{borderRadius:6,padding:5}]}
+            color={isFocus ? 'black' : '#fff'}
+            background={"#007ec7"}
+            name="logout"
+            size={15}
+          /> </Text> 
+        </View>
+        </View>
         <View>
+          
         <View style={{justifyContent:"center",alignItems:"center",marginBottom:20}}>
         <Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />
         {/* <Text style={{width:90,height:85,borderRadius:60,marginTop:0}}></Text> */}
@@ -424,7 +456,7 @@ const Checkgeofencing = () => {
             {/* <Image style={{height:40}} source={require('../../assets/images/avatar.png')} /> */}
           
             
-            </View>
+          </View>
             {/*  */}
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
           <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{username}</Text>
