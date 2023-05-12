@@ -6,6 +6,12 @@ export const isLoggedin = async () =>{
    console.log('token', token);
     const user = await AsyncStorage.getItem('userInfo');
     console.log('user', user);
+    return {
+        token,
+        user
+
+    }
+    /*
     if(!token || !user){
       console.log('here');
         return false
@@ -15,6 +21,7 @@ export const isLoggedin = async () =>{
         return true
   
     }
+    */
   }
   catch(e){
     //handle error display

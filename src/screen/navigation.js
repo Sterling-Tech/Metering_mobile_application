@@ -49,31 +49,51 @@ const StackwithoutLogin=() =>{
 
 const Navigation =  () => {
   const [login, SetLogin] = React.useState(false);  
-  const [token, Settoken] = React.useState('');  
-  const [user, Setuser] = React.useState('');  
+  //const [token, Settoken] = React.useState('');  
+  //const [user, Setuser] = React.useState('');  
+  /*
+  const check = async () =>{
+    AsyncStorage.getItem('userIn').then(val => { 
+      console.log('val', val);
+      Settoken(val);
+    });
+    Settoken(val);
+  
+    AsyncStorage.getItem('userInfo').then(vals =>{
+      Setuser(vals);
+      if(!token || !user){
+        SetLogin(false)
+    
+      }
+      else{
+        SetLogin(true);
+      }
+    });
+  }
+  */
   React.useEffect(()=>{
     /*
     isLoggedin().then((val)=>{
       SetLogin(val)
     })
     */
+   (async () =>{ 
+    let islogin = await isLoggedin();
+    var {user, token} = islogin;
+    user = JSON.parse(user);
+    console.log('user', user);
+  if(!user || !token){
+    SetLogin(false);
+  }
+  else{
+    SetLogin(true);
+  }
+    console.log('user', user);
     
-  AsyncStorage.getItem('userIn').then(val => { 
-    console.log('val', val);
-    Settoken(val);
-  });
-
-  AsyncStorage.getItem('userInfo').then(vals =>{
-    Setuser(vals);
-    if(!token || !user){
-      SetLogin(false)
+  })()
+    
   
-    }
-    else{
-      SetLogin(true);
-    }
-  });
-  console.log('token', token);
+  
 
   
       //const value = isLoggedin();
@@ -83,7 +103,7 @@ const Navigation =  () => {
     
     
 
-  },[]);
+  },[login]);
   
   return (
     <NavigationContainer>
@@ -91,6 +111,7 @@ const Navigation =  () => {
         //console.log('value',login)
         login?<StackwithoutLogin/>:<StackwithLogin/>
       }
+     
      
      
     </NavigationContainer>

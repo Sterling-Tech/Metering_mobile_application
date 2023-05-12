@@ -5,7 +5,7 @@ import Colors from '../Colors'
 
 const Splashscreen = ({ navigation }) =>{
     setTimeout(() => {
-        navigation.replace('Onbording')
+        navigation.navigate('Onbording')
     }, 3000)
     return (
         <View style={{flex:1,flexDirection:'column',justifyContent:'center',alignItems:'center',backgroundColor:"#007ec7"}} >
