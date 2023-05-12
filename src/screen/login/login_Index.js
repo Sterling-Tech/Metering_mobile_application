@@ -53,7 +53,7 @@ const Login = () => {
                     var tokens = userInfo.data.token
                     await AsyncStorage.setItem('userIn', tokens);
                     await AsyncStorage.setItem('userInfo', JSON.stringify(userInfo.data.user));
-                    navigations.navigate("Customer")
+                    navigations.navigate("Swetch")
                     setIsLoading(false);
                 } else{
                     Alert.alert(
