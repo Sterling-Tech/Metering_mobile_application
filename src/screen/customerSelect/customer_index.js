@@ -13,6 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Modal from "react-native-modal";
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { useNavigation } from '@react-navigation/native';
+import { logout } from '../../services';
 
 
 const Customerselect = () => {
@@ -375,6 +376,7 @@ const Checkgeofencing = () => {
       )
     }
   }
+  
   const getUsername = async () =>{
     try{
     const user = await AsyncStorage.getItem('userInfo');
@@ -396,10 +398,14 @@ const Checkgeofencing = () => {
 
     }
   }
+ const loggedout = () =>{
+  logout().then(()=>navigation.navigate("Login"))
+ }
   useEffect(() =>{
     getDatas();
     getUsername();
     requestLocationPermision();
+    
     return () => {
       Geolocation.clearWatch();
     };
@@ -422,12 +428,12 @@ const Checkgeofencing = () => {
           />
           
           </Text> 
-          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:16}}>
+          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:16,color:"#fff"}}>
           
            {username}
           
           </Text> 
-          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:14}}>Todays, 12:37pm</Text>
+          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:14, color:"#fff"}}>{new Date().toISOString().split("T")[0]}</Text>
         </View>
          
         <View style={{flexDirection:"row",justifyContent:"flex-end",marginTop:30,flex:1}}>
@@ -435,6 +441,7 @@ const Checkgeofencing = () => {
             style={[styles.icon,{borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
+            onPress={()=>loggedout()}
             name="logout"
             size={15}
           /> </Text> 

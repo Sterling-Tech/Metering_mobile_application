@@ -1,9 +1,13 @@
-import React from 'react'
+import React from 'react';
 import { StyleSheet, Text, View,StatusBar,Image } from 'react-native'
 import Colors from '../Colors'
+
 // import Spinner from 'react-native-loading-spinner-overlay';
 
 const Splashscreen = ({ navigation }) =>{
+   
+ 
+
     setTimeout(() => {
         navigation.navigate('Onbording')
     }, 3000)

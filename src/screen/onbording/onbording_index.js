@@ -4,9 +4,26 @@ import Colors from '../Colors'
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {HeroImage} from '../../assets';
 import * as Animatable from 'react-native-animatable';
-
+import {isLoggedin} from '../../services';
 // 000CC9
 const Onbording = ({navigation}) => {
+    const [login, SetLogin] = React.useState(false);  
+    React.useEffect(()=>{
+       (async () =>{ 
+        let islogin = await isLoggedin();
+        var {user, token} = islogin;
+        user = JSON.parse(user);
+      if(!user || !token){
+        SetLogin(false);
+      }
+      else{
+        SetLogin(true);
+      }
+        console.log('userstt', user);
+        
+      })()     
+    
+      },[]);
     return (
             <SafeAreaView className="bg-white flex-1 relative">
                 <View className="flex-row px-6 mt-8 items-center space-x-2">
@@ -24,7 +41,7 @@ const Onbording = ({navigation}) => {
                    <View className="w-[400px] h-[420px] bg-[#0170b0] rounded-full absolute -bottom-28 -left-36"></View>
                     <View className="flex-1 relative items-center justify-center">
                         <Animatable.Image animation="fadeIn" easing="ease-in-out" source={HeroImage} className="w-full h-full object-cover mt-20"/>
-                    <TouchableOpacity onPress={()=>navigation.navigate("Login")} className="absolute bottom-20 w-24 h-24 border-l-2 border-r-2 border-t-4 border-[#0063c7] rounded-full items-center justify-center">
+                    <TouchableOpacity onPress={()=>{if(login){return navigation.navigate("Swetch")}else{return navigation.navigate("Login")}}} className="absolute bottom-20 w-24 h-24 border-l-2 border-r-2 border-t-4 border-[#0063c7] rounded-full items-center justify-center">
                         <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} className="w-20 h-20 items-center justify-center rounded-full bg-[#007ec7]">
                             <Text className="text-gray-50 text-[36px] font-semibold">Go</Text>
                         </Animatable.View>
