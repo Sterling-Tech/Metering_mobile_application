@@ -13,7 +13,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Modal from "react-native-modal";
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { useNavigation } from '@react-navigation/native';
-import { logout } from '../../services';
+
 
 
 const Customerselect = () => {
@@ -398,9 +398,7 @@ const Checkgeofencing = () => {
 
     }
   }
- const loggedout = () =>{
-  logout().then(()=>navigation.navigate("Login"))
- }
+
   useEffect(() =>{
     getDatas();
     getUsername();
@@ -422,7 +420,7 @@ const Checkgeofencing = () => {
              <AntDesign
             style={[styles.icon,{borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
-            background={"#007ec7"}
+            background={"#2960a2"}
             name="fastbackward"
             size={15}
           />
@@ -441,8 +439,8 @@ const Checkgeofencing = () => {
             style={[styles.icon,{borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
-            onPress={()=>loggedout()}
-            name="logout"
+            onPress={()=>navigation.openDrawer()}
+            name="bars"
             size={15}
           /> </Text> 
         </View>
@@ -466,7 +464,7 @@ const Checkgeofencing = () => {
           </View>
             {/*  */}
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>{username}</Text>
+          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>INSTANT BILLING</Text>
           <Text style={[styles.labels,{color:"red",fontWeight:"bold", fontSize:16,marginBottom:10}]}>Please select the transformer Details To Procced</Text>
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
@@ -501,7 +499,7 @@ const Checkgeofencing = () => {
           }}
           renderLeftIcon={() => (
             <AntDesign
-              style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+              style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
               color={isFocus ? 'black' : '#fff'}
               background={"#007ec7"}
               name="book"
@@ -542,7 +540,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="book"
@@ -582,7 +580,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="mail"
@@ -619,7 +617,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="mail"
@@ -670,15 +668,15 @@ const Checkgeofencing = () => {
                          
           <TouchableOpacity onPress={()=>Checkgeofencing()}style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:20, marginLeft:27, borderColor:'#007ec7'}]} >
                             <Image style={styles.social_img} source={require('../../assets/images/icon.png')} />
-                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Confirm Details </Text>
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'Roboto-Medium',color:"#2960a2",fontWeight:"bold"}} >Confirm Details </Text>
                         </TouchableOpacity>
                 {/* <TouchableOpacity onPress={()=>navigation.navigate("Meter")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]} >     
                   <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
                 </TouchableOpacity> */}
               {/* onPress={() => {account(`${userInfo.token}`, acc_no, navigation);}} */}
                 <TouchableOpacity onPress={toggleModal} style={{marginLeft:6}}>
-                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#007ec7",width:310,marginBottom:0,marginTop:0,borderColor:'#007ec7'}]} >
-                      <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#fff",fontWeight:"bold"}} >GPS Location Capture</Text>
+                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#2960a2",width:310,marginBottom:0,marginTop:0,borderColor:'#007ec7'}]} >
+                      <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'Roboto-Medium',color:"#fff",fontWeight:"bold"}} >GPS Location Capture</Text>
                     </Animatable.View>
                 </TouchableOpacity>
                 
@@ -754,6 +752,7 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: 'white',
     padding: 17,
+    fontFamily: 'Roboto-Medium'
     
   },
   dropdown: {
