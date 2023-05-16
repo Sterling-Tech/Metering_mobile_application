@@ -13,6 +13,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Modal from "react-native-modal";
 import Icon from 'react-native-vector-icons/FontAwesome';
 import { useNavigation } from '@react-navigation/native';
+import Topbar from '../../component/Topbar';
+import Toptitle from '../../component/TopTitle';
 
 
 
@@ -377,31 +379,10 @@ const Checkgeofencing = () => {
     }
   }
   
-  const getUsername = async () =>{
-    try{
-    const user = await AsyncStorage.getItem('userInfo');
-    return setUsername((JSON.parse(user)).name);
-    }
-    catch(e){
-      Alert.alert(
-        {
-          title:"User",
-          message:"Error in reading User details",
-          button:[ {
-            text:"OK",
-            onPress: ()=>{
-              navigation.navigate('Login')
-            }
-          }]
-        }
-      )
-
-    }
-  }
+  
 
   useEffect(() =>{
     getDatas();
-    getUsername();
     requestLocationPermision();
     
     return () => {
@@ -410,62 +391,12 @@ const Checkgeofencing = () => {
   }, [value,valueb,valuec,valued]);
   const image = { uri: "https://us.123rf.com/450wm/majcot/majcot1804/majcot180400037/majcot180400037.jpg?ver=6" };
   return (
-        <ImageBackground source={image} resizeMode="cover" style={{height:"30%",flex:1,justifyContent:"center"}}>
+        <SafeAreaView style={{flex:1}}>
         <StatusBar barStyle="dark-content" height="4px" color="#fff" backgroundColor="#fff" />
-        {/* <Spinner visible={isLoading} /> FFFFFF50*/}
-        <View style={{flexDirection:"row",width:'100%',height:'10%',marginTop:-20,paddingLeft:20,paddingRight:20,backgroundColor:"rgba(0,0,0,0.5)"}}>
-        {/*<Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />*/}
-        <View style={{flexDirection:"row",marginTop:30}}>
-          <Text>
-             <AntDesign
-            style={[styles.icon,{borderRadius:6,padding:5}]}
-            color={isFocus ? 'black' : '#fff'}
-            background={"#2960a2"}
-            name="fastbackward"
-            size={15}
-          />
-          
-          </Text> 
-          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:16,color:"#fff"}}>
-          
-           {username}
-          
-          </Text> 
-          <Text style={{marginLeft:20,marginTop:-5, fontWeight:'bold',fontSize:14, color:"#fff"}}>{new Date().toISOString().split("T")[0]}</Text>
-        </View>
-         
-        <View style={{flexDirection:"row",justifyContent:"flex-end",marginTop:30,flex:1}}>
-          <Text><AntDesign
-            style={[styles.icon,{borderRadius:6,padding:5}]}
-            color={isFocus ? 'black' : '#fff'}
-            background={"#007ec7"}
-            onPress={()=>navigation.openDrawer()}
-            name="bars"
-            size={15}
-          /> </Text> 
-        </View>
-        </View>
-        <View>
-          
-        <View style={{justifyContent:"center",alignItems:"center",marginBottom:20}}>
-        <Image style={{width:90,height:90,borderRadius:60,marginTop:30}} source={require('../../assets/images/icon.png')} />
-        {/* <Text style={{width:90,height:85,borderRadius:60,marginTop:0}}></Text> */}
-        
-        </View>
-        <View style={{borderRadius:10,backgroundColor:"#fff",margin:15}} >
-       
-
-        <View>
-          <View style={{height:"70%"}}>
-          <View style={{alignItems:'center',justifyContent:'center',}}>
-            {/* <Image style={{height:40}} source={require('../../assets/images/avatar.png')} /> */}
-          
-            
-          </View>
-            {/*  */}
+       <Topbar />
+        <ScrollView style={{borderRadius:10,backgroundColor:"#fff",margin:15}} >
           <Card style={{margin:5,marginRight:-10,padding: 2,height:"240%"}}>
-          <Text style={[styles.labels,{color:"#000",marginTop:1,marginBottom:2,fontWeight:"bold",lineHeight:70}]}>INSTANT BILLING</Text>
-          <Text style={[styles.labels,{color:"red",fontWeight:"bold", fontSize:16,marginBottom:10}]}>Please select the transformer Details To Procced</Text>
+          <Toptitle toptile={'INSTANT BILLING'} subtitle={'Please select the transformer Details To Procced'}/>
           <View style={styles.container}>
         <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
            BU Select
@@ -499,7 +430,7 @@ const Checkgeofencing = () => {
           }}
           renderLeftIcon={() => (
             <AntDesign
-              style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
+              style={[styles.icon,{backgroundColor:"#06141F",borderRadius:6,padding:5}]}
               color={isFocus ? 'black' : '#fff'}
               background={"#007ec7"}
               name="book"
@@ -540,7 +471,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#06141F",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="book"
@@ -580,7 +511,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#06141F",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="mail"
@@ -617,7 +548,7 @@ const Checkgeofencing = () => {
         }}
         renderLeftIcon={() => (
           <AntDesign
-            style={[styles.icon,{backgroundColor:"#2960a2",borderRadius:6,padding:5}]}
+            style={[styles.icon,{backgroundColor:"#06141F",borderRadius:6,padding:5}]}
             color={isFocus ? 'black' : '#fff'}
             background={"#007ec7"}
             name="mail"
@@ -626,76 +557,38 @@ const Checkgeofencing = () => {
         )}
       />
     </View>
-
-    {/* <View style={styles.container}>
-      <Text style={[styles.label,{ color: '#aeaeae',marginLeft:36 }]}>
-          Select Lar
-        </Text>
-      <Dropdown
-        style={[styles.dropdown, isFocus && { borderColor: '#007ec7'}]}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        inputSearchStyle={styles.inputSearchStyle}
-        iconStyle={styles.iconStyle}
-        itemTextStyle={styles.TextStyle}
-        data={datae}
-        search
-        value={valuee}
-        maxHeight={300}
-        labelField="label"
-        valueField="value"
-        placeholder={!isFocus ? 'Select Feeder' : '...'}
-        searchPlaceholder="Search..."
-        onFocus={() => setIsFocus(true)}
-        onBlur={() => setIsFocus(false)}
-        onChange={item => {
-          setValuee(item.value);
-          setIsFocus(false);
-        }}
-        renderLeftIcon={() => (
-          <AntDesign
-            style={[styles.icon,{backgroundColor:"#007ec7",borderRadius:6,padding:5}]}
-            color={isFocus ? 'black' : '#fff'}
-            background={"#007ec7"}
-            name="book"
-            size={15}
-          />
-        )}
-      />
-      </View> */}
-          
-
-                         
-          <TouchableOpacity onPress={()=>Checkgeofencing()}style={[styles.social_btn,{backgroundColor:"#fff",width:310,marginBottom:20, marginLeft:27, borderColor:'#007ec7'}]} >
+                     
+          <TouchableOpacity onPress={()=>Checkgeofencing()}style={[styles.social_btn,{backgroundColor:"#fff",
+          //width:310,
+          marginBottom:20, borderColor:'#007ec7'}]} >
                             <Image style={styles.social_img} source={require('../../assets/images/icon.png')} />
-                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'Roboto-Medium',color:"#2960a2",fontWeight:"bold"}} >Confirm Details </Text>
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'Roboto-Medium',color:"#06141F",fontWeight:"bold"}} >Confirm Details </Text>
                         </TouchableOpacity>
                 {/* <TouchableOpacity onPress={()=>navigation.navigate("Meter")} style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]} >     
                   <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#000",fontWeight:"bold"}} >Sign in to Account  </Text>
                 </TouchableOpacity> */}
               {/* onPress={() => {account(`${userInfo.token}`, acc_no, navigation);}} */}
-                <TouchableOpacity onPress={toggleModal} style={{marginLeft:6}}>
-                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#2960a2",width:310,marginBottom:0,marginTop:0,borderColor:'#007ec7'}]} >
+                <TouchableOpacity onPress={toggleModal}>
+                    <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"} style={[styles.social_btn,{backgroundColor:"#06141F",
+                    //width:310,
+                    marginBottom:0,marginTop:0,borderColor:'#007ec7'}]} >
                       <Text style={{width:'80%',marginLeft: 40,textAlign:'center',fontSize:17,fontFamily:'Roboto-Medium',color:"#fff",fontWeight:"bold"}} >GPS Location Capture</Text>
                     </Animatable.View>
                 </TouchableOpacity>
                 
           </Card>
-            
-            </View>
-        </View>
-      </View>
+     
 
 
       <Modal isVisible={isModalVisible}>
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1,justifyContent: "center", alignItems: "center" }}>
         <View style={{backgroundColor:"#fff" }}>
           {/* <Text>Hello!</Text> */}
           <View style={{marginTop:27}}>
-                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>Account/Meter..</Text>
+                    <Text style={{color:'#06141F',paddingLeft:25,fontWeight:'bold'}}>Account/Meter..</Text>
                     <View style={{flexDirection:'row',justifyContent:'center', marginLeft:19,alignItems:'center',backgroundColor:'#ededed',width:'90%',borderRadius:10,paddingLeft:20}} >
                         <TextInput value={valued} onChangeText={text => setAcct(text)} style={styles.input} placeholder="Please enter your Account/Meter here.." placeholderTextColor="#818181" />
-                        <Icon name="lock" size={25} color="#818181" />
+                        <Icon name="lock" size={25} color="#06141F" />
                     </View>
                     </View>
 
@@ -709,27 +602,29 @@ const Checkgeofencing = () => {
                     </View>
                     </View> */}
                     <View style={{marginTop:27}}>
-                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>CurrentLatitude..</Text>
+                    <Text style={{color:'#06141F',paddingLeft:25,fontWeight:'bold'}}>CurrentLatitude..</Text>
                     <View style={{flexDirection:'row',justifyContent:'center', marginLeft:19,alignItems:'center',backgroundColor:'#ededed',width:'90%',borderRadius:10,paddingLeft:20}} >
                         <TextInput value={currentLatitude} style={styles.input} placeholder="Please enter your currentLongitude.." placeholderTextColor="#818181" />
-                        <Icon name="lock" size={25} color="#818181" />
+                        <Icon name="lock" size={25} color="#06141F" />
                     </View>
                     </View>
                     <View style={{marginTop:35}}>
-                    <Text style={{color:'#007ec7',paddingLeft:25,fontWeight:'bold'}}>CurrentLongitude..</Text>
+                    <Text style={{color:'#06141F',paddingLeft:25,fontWeight:'bold'}}>CurrentLongitude..</Text>
                     <View style={{flexDirection:'row',justifyContent:'center',alignItems:'center', marginLeft:19, borderColor:'#000',backgroundColor:'#ededed',width:'90%',borderRadius:10,height:58,paddingLeft:20}} >
                         
                         <TextInput value={currentLongitude}  style={[styles.input,{border:"none"}]} placeholder="Please enter your currentLongitude.." placeholderTextColor="#818181" />
-                        <Icon name="envelope" size={20} color="#818181" />
+                        <Icon name="envelope" size={20} color="#06141F" />
                     </View>
                     </View>
 
             
             <View style={{flexDirection:'column',alignItems:'center',width:'95%',marginTop:30}} >
                         <TouchableOpacity onPress={()=>SubmitGeo()} >
-                           <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",width:340,marginBottom:25,borderColor:'#007ec7'}]}>
+                           <Animatable.View animation={"pulse"}  easing="ease-in-out" iterationCount={"infinite"}  style={[styles.social_btn,{backgroundColor:"#fff",
+                           //width:340,
+                           marginBottom:25,borderColor:'#06141F'}]}>
                             <Animatable.Image animation="fadeIn" easing="ease-in-out"  style={styles.social_img} source={require('../../assets/images/icon.png')} />
-                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'OpenSans-Medium',color:"#007ec7",fontWeight:"bold"}} >Submit Details </Text>
+                            <Text style={{width:'80%',textAlign:'center',fontSize:17,fontFamily:'Roboto Medium',color:"#06141F",fontWeight:"bold"}} >Submit Details </Text>
                        </Animatable.View>
                         </TouchableOpacity>
                         
@@ -738,12 +633,13 @@ const Checkgeofencing = () => {
                        
                     </View>
 
-          <Button title="Close" onPress={toggleModal} />
+          <Button color="#06141F" title="Close" onPress={toggleModal} />
         </View>
         </View>
       </Modal>
-      </View>
-      </ImageBackground>
+      </ScrollView>
+      </SafeAreaView>
+      
   );
 }
 export default Customerselect;
@@ -807,14 +703,13 @@ const styles = StyleSheet.create({
   },
   social_btn:{
       height:47,
-      width:'100%',
+      //width:'100%',
       borderWidth:1,
       borderRadius:13,
       borderColor:'#fff',
       backgroundColor:"#fff",
       flexDirection:'row',
       alignItems:'center',
-      marginLeft: 20,
       marginBottom:20
   },
   button: {
@@ -840,12 +735,7 @@ const styles = StyleSheet.create({
   selectedLabel: {
     color: "white",
   },
-  labels: {
-    textAlign: "center",
-    marginBottom: 10,
-    fontSize: 24,
-    
-  },
+
   social_img:{
     width:25,
     height:25,

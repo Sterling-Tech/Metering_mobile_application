@@ -1,15 +1,9 @@
 import * as React from 'react';
 import { Text, View, StyleSheet, Pressable } from 'react-native';
 
-interface CustomButtonProps {
-    onPress:any,
-    text: string,
-    type?: string,
-    bgColor?: string,
-    fgColor?: string
-}
 
-const CustomButton = ({onPress, text, type='PRIMARY', bgColor, fgColor}: CustomButtonProps) => {
+
+const CustomButton = ({onPress, text, type='PRIMARY', bgColor, fgColor}) => {
   return (
     <Pressable onPress={onPress} style={[styles.container, styles[`container_${type}`], bgColor?{backgroundColor:bgColor}:{}]}>
       <Text style={[styles.text, styles[`text_${type}`],fgColor? {color:fgColor}:{}]}>{text}</Text>

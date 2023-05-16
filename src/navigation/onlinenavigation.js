@@ -14,7 +14,7 @@ const OnlineNavigation =  () => {
   return (
     <Drawer.Navigator drawerContent={props => <Customdrawer {...props}/>} 
     screenOptions={{headerShown:false,
-      drawerActiveBackgroundColor:'#2960a2',
+      drawerActiveBackgroundColor:'#06141F',
       drawerActiveTintColor:'#fff',
       drawerInactiveTintColor:'#333',
      drawerLabelStyle:{marginLeft: -25, fontFamily:'Roboto-Medium', fontSize:15}}}>
