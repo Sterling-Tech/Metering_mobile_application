@@ -5,7 +5,8 @@ const COLORS ={
     gray:"#BABBC3",
     light: "#F3F4FB",
     blue:"#5D5FEE",
-    red:"red"
+    red:"red",
+    green:"green"
 
 }
 export default COLORS;

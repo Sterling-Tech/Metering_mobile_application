@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { Text, View, StyleSheet, Pressable } from 'react-native';
+import COLORS from '../../const/color';
 
 
 
@@ -27,18 +28,18 @@ const styles = StyleSheet.create({
 
   },
   container_SECONDARY:{
-    borderColor: '#3B71F3', 
+    borderColor: COLORS.projectblack, 
     borderWidth: 2
   },
   container_TERTIARY:{},
   text:{
     fontWeight: 'bold',
-    color: 'white'
+    color: COLORS.white
   },
   text_TERTIARY:{
-    color: 'gray'
+    color: COLORS.gray
   },
   text_SECONDARY:{
-    color: '#3B71F3'
+    color: COLORS.projectblack
   }
 });
