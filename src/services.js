@@ -43,3 +43,11 @@ export const getUsername = async () =>{
 
   }
 }
+export function validateinputfaulsyvalue(input){
+  for (const key in input) {
+ if (!input[key]) {
+   throw new Error(`${key} is required`);
+   
+ }
+}      
+}

@@ -10,6 +10,9 @@ const CustomInput = ({
     error,
     password,
     validated,
+    value,
+    editable,
+    changetext,
     onFocus = () => {},
     ...props
 }) => 
@@ -24,6 +27,9 @@ const CustomInput = ({
         <Icon name={iconName} style={{fontSize: 22, color:COLORS.projectblack, marginRight: 10}}/>
         <TextInput 
         secureTextEntry={hidepassword}
+        value={value}
+        onChangeText={changetext}
+        editable={editable}
         onFocus={() =>{
             onFocus();
             setIsFocused(true);
