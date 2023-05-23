@@ -12,6 +12,8 @@ import Webview from './webview';
 import Bills from './all_Bills/bills';
 import {isLoggedin} from '../services';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Splashscreens from '../component/utils/Splashscreens';
+
 
 
 
@@ -20,6 +22,7 @@ const StackwithLogin=() =>{
   
   return(
     <Stack.Navigator screenOptions={{headerShown:false}} >
+    <Stack.Screen name="Splashscreen" component={Splashscreens}/>
     <Stack.Screen name="Splash" component={Splashscreen}/>
     <Stack.Screen name="Onbording" component={Onbording} />
     <Stack.Screen name="Login" component={Login} />
