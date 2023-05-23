@@ -22,7 +22,7 @@ const StackwithLogin=() =>{
   
   return(
     <Stack.Navigator screenOptions={{headerShown:false}} >
-    <Stack.Screen name="Splashscreen" component={Splashscreens}/>
+    {/* <Stack.Screen name="Splashscreen" component={Splashscreens}/> */}
     <Stack.Screen name="Splash" component={Splashscreen}/>
     <Stack.Screen name="Onbording" component={Onbording} />
     <Stack.Screen name="Login" component={Login} />
