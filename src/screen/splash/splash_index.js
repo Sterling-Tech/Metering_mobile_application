@@ -1,11 +1,15 @@
-import React from 'react'
+import React from 'react';
 import { StyleSheet, Text, View,StatusBar,Image } from 'react-native'
 import Colors from '../Colors'
+
 // import Spinner from 'react-native-loading-spinner-overlay';
 
 const Splashscreen = ({ navigation }) =>{
+   
+ 
+
     setTimeout(() => {
-        navigation.replace('Onbording')
+        navigation.navigate('Onbording')
     }, 3000)
     return (
         <View style={{flex:1,flexDirection:'column',justifyContent:'center',alignItems:'center',backgroundColor:"#007ec7"}} >

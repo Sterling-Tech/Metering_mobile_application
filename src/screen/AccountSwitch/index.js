@@ -1,7 +1,8 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {Text, View, Image, TouchableOpacity } from "react-native";
-import styles from './styles'
+import styles from './styles';
+import CustomButton from '../../component/CustomButton/CustomButton';
 // import { NativeBaseProvider } from 'native-base';
 import {height, width} from 'react-native-dimension';
 
@@ -30,17 +31,18 @@ export default function Swetch({navigation}) {
 
              <View style={styles.loginAs}>
               {/* <Text style={styles.loginText}>Login as</Text> */}
-              <TouchableOpacity  onPress={() => navigation.navigate('Customer')} >
+             
+              <TouchableOpacity  onPress={() => navigation.navigate('Online')} >
               <View style={styles.iconText}>
                 <Image style={{width:100,height:100}} source={icons}/>
-                <Text style={styles.cboxText}>Use Online</Text>
+                <CustomButton text="Online"   type="SECONDARY" onPress={() => navigation.navigate('Online')}/>
               </View>
               </TouchableOpacity>
 
-              <TouchableOpacity  onPress={() => navigation.navigate('API')} >
+              <TouchableOpacity  onPress={() => navigation.navigate('Offline')} >
               <View style={styles.iconText}>
                 <Image style={{width:100,height:100}} source={icona}/>
-                <Text style={styles.cboxText}>Use Offline</Text>
+                <CustomButton text="Offline"  type="SECONDARY" onPress={() => navigation.navigate('Offline')}/>
               </View>
               </TouchableOpacity>
               
@@ -75,3 +77,4 @@ export default function Swetch({navigation}) {
     // </NativeBaseProvider>
   );
 }
+

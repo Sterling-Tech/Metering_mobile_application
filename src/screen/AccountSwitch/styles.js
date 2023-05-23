@@ -1,4 +1,5 @@
 import { StyleSheet } from 'react-native'
+import COLORS from '../../const/color';
 
 const styles = StyleSheet.create({
     container: {
@@ -9,7 +10,7 @@ const styles = StyleSheet.create({
         position: 'relative',
         // backgroundColor: '#154478',
         // backgroundColor: '#5257F2',
-        backgroundColor: '#007ec7',
+        backgroundColor: COLORS.projectblack,
         paddingRight: 12.7,
         paddingLeft: 12.7,
         height: 250,
