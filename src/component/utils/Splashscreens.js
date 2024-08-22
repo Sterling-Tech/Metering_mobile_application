@@ -7,7 +7,7 @@ import {image} from './images';
 import {styles} from './styles';
 // import Colors from '../Colors'
 
-const Splashscreens = ({ navigation }) =>{
+const Loginscreens = ({ navigation }) =>{
     // setTimeout(() => {
     //     navigation.replace('Onbording')
     // }, 3000)
@@ -60,4 +60,4 @@ const Splashscreens = ({ navigation }) =>{
     );
 };
 
-export default Splashscreens;
+export default Loginscreens;

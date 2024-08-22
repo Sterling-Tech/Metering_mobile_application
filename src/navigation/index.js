@@ -16,6 +16,7 @@ import OfflineCustomer from '../screen/offline/customerSelect/customer_index';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import OnlineNavigation from './onlinenavigation';
 import OfflineNavigation from './offlinenavigator';
+import Splashscreens from '../component/utils/Splashscreens'
 
 
 
@@ -26,6 +27,7 @@ const StackwithLogin=() =>{
   
   return(
     <Stack.Navigator screenOptions={{headerShown:false}} >
+    <Stack.Screen name="Splashscreen" component={Splashscreens}/>
     <Stack.Screen name="Splash" component={Splashscreen}/>
     <Stack.Screen name="Onbording" component={Onbording} />
     <Stack.Screen name="Login" component={Login} />
